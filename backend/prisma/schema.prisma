@@ -1,0 +1,105 @@
+// Blockchain Academy LMS — Prisma Schema
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id           String   @id @default(cuid())
+  email        String   @unique
+  passwordHash String
+  displayName  String?
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+
+  progress         Progress[]
+  notes            Note[]
+  streak           Streak?
+  quizAttempts     QuizAttempt[]
+  challengeResults ChallengeResult[]
+  flashcardStates  FlashcardState[]
+  refreshTokens    RefreshToken[]
+}
+
+model RefreshToken {
+  id        String   @id @default(cuid())
+  token     String   @unique
+  userId    String
+  expiresAt DateTime
+  createdAt DateTime @default(now())
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+}
+
+model Progress {
+  id         String   @id @default(cuid())
+  userId     String
+  moduleId   Int
+  tabKey     String   // "lesson", "quiz", "flashcards", etc.
+  completed  Boolean  @default(false)
+  score      Int?     // quiz score (0-100)
+  updatedAt  DateTime @updatedAt
+  user       User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, moduleId, tabKey])
+}
+
+model Note {
+  id        String   @id @default(cuid())
+  userId    String
+  moduleId  Int
+  content   String   @db.Text
+  updatedAt DateTime @updatedAt
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, moduleId])
+}
+
+model Streak {
+  id           String    @id @default(cuid())
+  userId       String    @unique
+  currentCount Int       @default(0)
+  longestCount Int       @default(0)
+  lastActivity DateTime?
+  updatedAt    DateTime  @updatedAt
+  user         User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+}
+
+model QuizAttempt {
+  id         String   @id @default(cuid())
+  userId     String
+  moduleId   Int
+  score      Int      // percentage 0-100
+  total      Int      // number of questions
+  wrongKeys  String[] // question indices answered wrong
+  attemptedAt DateTime @default(now())
+  user       User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+}
+
+model ChallengeResult {
+  id          String   @id @default(cuid())
+  userId      String
+  moduleId    Int
+  inputValue  String   // the public key / tx hash / URL submitted
+  verified    Boolean
+  message     String
+  completedAt DateTime @default(now())
+  user        User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, moduleId])
+}
+
+model FlashcardState {
+  id       String @id @default(cuid())
+  userId   String
+  moduleId Int
+  states   Json   // SM-2 state array: [{interval, ef, reps, due}]
+  updatedAt DateTime @updatedAt
+  user     User   @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, moduleId])
+}

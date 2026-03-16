@@ -1,0 +1,173 @@
+{
+  "name": "Enterprise Blockchain & Real-World Use Cases",
+  "children": [
+    {
+      "name": "Core Drivers",
+      "children": [
+        {
+          "name": "Multi-Party Trust"
+        },
+        {
+          "name": "Shared Distributed Ledger"
+        },
+        {
+          "name": "Automatic Reconciliation"
+        },
+        {
+          "name": "Immutable Audit Trails"
+        },
+        {
+          "name": "Smart Contract Automation"
+        }
+      ]
+    },
+    {
+      "name": "Enterprise vs Public",
+      "children": [
+        {
+          "name": "Permissioned Access"
+        },
+        {
+          "name": "High Throughput (TPS)"
+        },
+        {
+          "name": "Low Transaction Cost"
+        },
+        {
+          "name": "Configurable Privacy"
+        },
+        {
+          "name": "Vetted Validators"
+        }
+      ]
+    },
+    {
+      "name": "Major Platforms",
+      "children": [
+        {
+          "name": "Hyperledger Fabric",
+          "children": [
+            {
+              "name": "Private Channels"
+            },
+            {
+              "name": "Modular Architecture"
+            },
+            {
+              "name": "Chaincode"
+            }
+          ]
+        },
+        {
+          "name": "R3 Corda",
+          "children": [
+            {
+              "name": "Point-to-Point Data"
+            },
+            {
+              "name": "Financial Asset Focus"
+            },
+            {
+              "name": "Legal Prose Integration"
+            }
+          ]
+        },
+        {
+          "name": "Quorum",
+          "children": [
+            {
+              "name": "Enterprise Ethereum"
+            },
+            {
+              "name": "EVM Compatibility"
+            },
+            {
+              "name": "Private Transactions"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Industry Case Studies",
+      "children": [
+        {
+          "name": "Supply Chain",
+          "children": [
+            {
+              "name": "IBM Food Trust"
+            },
+            {
+              "name": "TradeLens Shipping"
+            },
+            {
+              "name": "Provenance Tracking"
+            }
+          ]
+        },
+        {
+          "name": "Finance",
+          "children": [
+            {
+              "name": "Trade Finance Automation"
+            },
+            {
+              "name": "J.P. Morgan Onyx"
+            },
+            {
+              "name": "Settlement Efficiency"
+            }
+          ]
+        },
+        {
+          "name": "Healthcare",
+          "children": [
+            {
+              "name": "Patient-Controlled Records"
+            },
+            {
+              "name": "Drug Pedigree (DSCSA)"
+            },
+            {
+              "name": "Clinical Trial Integrity"
+            }
+          ]
+        },
+        {
+          "name": "Identity & Voting",
+          "children": [
+            {
+              "name": "Self-Sovereign Identity"
+            },
+            {
+              "name": "Verifiable Credentials"
+            },
+            {
+              "name": "Blockchain Voting Apps"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Challenges & Limitations",
+      "children": [
+        {
+          "name": "Governance Rules"
+        },
+        {
+          "name": "GDPR/Immutability Conflict"
+        },
+        {
+          "name": "Interoperability Standards"
+        },
+        {
+          "name": "Network Effect Adoption"
+        },
+        {
+          "name": "Blockchain-Washing Risks"
+        }
+      ]
+    }
+  ]
+}

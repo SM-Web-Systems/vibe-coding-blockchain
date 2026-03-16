@@ -1,0 +1,216 @@
+{
+  "name": "Regulation, CBDCs, and the Future of Blockchain",
+  "children": [
+    {
+      "name": "Regulatory Landscape",
+      "children": [
+        {
+          "name": "United States",
+          "children": [
+            {
+              "name": "SEC: Securities"
+            },
+            {
+              "name": "CFTC: Commodities"
+            },
+            {
+              "name": "FinCEN: AML Rules"
+            },
+            {
+              "name": "IRS: Property Tax"
+            },
+            {
+              "name": "Spot Bitcoin ETFs"
+            }
+          ]
+        },
+        {
+          "name": "European Union",
+          "children": [
+            {
+              "name": "MiCA Framework"
+            },
+            {
+              "name": "Stablecoin Licensing"
+            },
+            {
+              "name": "Consumer Protection"
+            }
+          ]
+        },
+        {
+          "name": "United Kingdom",
+          "children": [
+            {
+              "name": "Crypto as Property"
+            },
+            {
+              "name": "FCA Oversight"
+            }
+          ]
+        },
+        {
+          "name": "Global Variations",
+          "children": [
+            {
+              "name": "China: Trading Ban"
+            },
+            {
+              "name": "El Salvador: Legal Tender"
+            },
+            {
+              "name": "UAE/Singapore: Crypto Hubs"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Taxation Principles",
+      "children": [
+        {
+          "name": "Capital Gains Tax"
+        },
+        {
+          "name": "Income Tax on Mining/Staking"
+        },
+        {
+          "name": "Exchange Data Reporting"
+        }
+      ]
+    },
+    {
+      "name": "Central Bank Digital Currencies (CBDCs)",
+      "children": [
+        {
+          "name": "Characteristics",
+          "children": [
+            {
+              "name": "Centralised Control"
+            },
+            {
+              "name": "Legal Tender"
+            },
+            {
+              "name": "Programmable Money"
+            }
+          ]
+        },
+        {
+          "name": "Global Projects",
+          "children": [
+            {
+              "name": "China: e-CNY"
+            },
+            {
+              "name": "EU: Digital Euro"
+            },
+            {
+              "name": "UK: Digital Pound"
+            },
+            {
+              "name": "Bahamas: Sand Dollar"
+            }
+          ]
+        },
+        {
+          "name": "Concerns",
+          "children": [
+            {
+              "name": "Privacy Loss"
+            },
+            {
+              "name": "Financial Surveillance"
+            },
+            {
+              "name": "Bank Disintermediation"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Web3 Vision",
+      "children": [
+        {
+          "name": "Read-Write-Own Internet"
+        },
+        {
+          "name": "Decentralised Identity"
+        },
+        {
+          "name": "Token-based Incentives"
+        },
+        {
+          "name": "DAOs"
+        }
+      ]
+    },
+    {
+      "name": "Emerging Trends",
+      "children": [
+        {
+          "name": "Asset Tokenisation (RWA)",
+          "children": [
+            {
+              "name": "Bonds and Equity"
+            },
+            {
+              "name": "Real Estate"
+            }
+          ]
+        },
+        {
+          "name": "Zero-Knowledge Proofs",
+          "children": [
+            {
+              "name": "Privacy"
+            },
+            {
+              "name": "ZK-Rollup Scalability"
+            }
+          ]
+        },
+        {
+          "name": "AI Convergence",
+          "children": [
+            {
+              "name": "Data Marketplaces"
+            },
+            {
+              "name": "Decentralised Compute"
+            }
+          ]
+        },
+        {
+          "name": "Interoperability",
+          "children": [
+            {
+              "name": "Cross-chain Bridges"
+            },
+            {
+              "name": "LayerZero & Polkadot"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Career Paths",
+      "children": [
+        {
+          "name": "Blockchain Developer"
+        },
+        {
+          "name": "Smart Contract Auditor"
+        },
+        {
+          "name": "Compliance & Legal"
+        },
+        {
+          "name": "Data Engineer"
+        }
+      ]
+    }
+  ]
+}

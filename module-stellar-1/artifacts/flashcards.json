@@ -1,0 +1,165 @@
+{
+  "title": "Stellar Flashcards",
+  "cards": [
+    {
+      "front": "What is the primary mission of the Stellar blockchain network?",
+      "back": "To provide financial inclusion by giving everyone access to the global financial system."
+    },
+    {
+      "front": "Which non-profit organization is responsible for maintaining and developing the Stellar network?",
+      "back": "The Stellar Development Foundation (SDF)."
+    },
+    {
+      "front": "Who were the two founders of Stellar in $2014$?",
+      "back": "Jed McCaleb and Joyce Kim."
+    },
+    {
+      "front": "How does Stellar's focus differ from that of Ethereum and Bitcoin?",
+      "back": "Stellar focuses on fast, low-cost financial transactions rather than general-purpose smart contracts or digital gold."
+    },
+    {
+      "front": "Traditional international money transfers take $3$ to $5$ business days; how long does a settlement take on Stellar?",
+      "back": "$3$ to $5$ seconds."
+    },
+    {
+      "front": "Approximately $1.4$ billion adults globally are 'unbanked,' meaning they lack what?",
+      "back": "Access to formal financial services."
+    },
+    {
+      "front": "Term: USDC on Stellar",
+      "back": "Definition: A regulated US dollar stablecoin natively issued on the network by Circle."
+    },
+    {
+      "front": "What built-in feature of the Stellar protocol allows users to trade any two assets without a third-party exchange?",
+      "back": "A Decentralized Exchange (DEX)."
+    },
+    {
+      "front": "What is the name of Stellar's smart contract platform added in $2024$?",
+      "back": "Soroban."
+    },
+    {
+      "front": "Soroban smart contracts are written in which programming language and compiled to WebAssembly (WASM)?",
+      "back": "Rust."
+    },
+    {
+      "front": "In a Stellar account, which key serves as your address to be shared with others?",
+      "back": "The Public Key."
+    },
+    {
+      "front": "What is the most critical security rule regarding a Stellar account's Secret Key?",
+      "back": "It must NEVER be shared with anyone."
+    },
+    {
+      "front": "What is the name of Stellar's native cryptocurrency?",
+      "back": "Lumens (XLM)."
+    },
+    {
+      "front": "What is the current minimum balance of XLM required to maintain a Stellar account?",
+      "back": "$1$ XLM."
+    },
+    {
+      "front": "Besides paying fees, identify one function of the XLM token for a Stellar account holder.",
+      "back": "Establishing trustlines for other assets."
+    },
+    {
+      "front": "What two specific pieces of data are required to identify an asset on the Stellar network?",
+      "back": "Asset Code and Issuer Address."
+    },
+    {
+      "front": "A _____ is a mandatory agreement an account must establish before it can hold any asset other than XLM.",
+      "back": "Trustline"
+    },
+    {
+      "front": "What is the primary purpose of requiring trustlines on the Stellar network?",
+      "back": "To prevent spam assets from flooding a user's wallet."
+    },
+    {
+      "front": "A Stellar transaction consists of a bundle of one or more _____.",
+      "back": "Operations"
+    },
+    {
+      "front": "Which specific Stellar operation is used to fund a new account?",
+      "back": "Create Account"
+    },
+    {
+      "front": "Which Stellar operation is used to add or remove a trustline for a custom token?",
+      "back": "Change Trust"
+    },
+    {
+      "front": "What is the approximate cost of a single operation on the Stellar network?",
+      "back": "$0.00001$ XLM."
+    },
+    {
+      "front": "Concept: Anchors",
+      "back": "Definition: Trusted institutions that bridge traditional money (fiat) to digital tokens on the Stellar network."
+    },
+    {
+      "front": "What web-based developer tool allows users to generate keypairs and build transactions visually?",
+      "back": "Stellar Laboratory."
+    },
+    {
+      "front": "What is the name of the main blockchain explorer for the Stellar network?",
+      "back": "Stellar Expert."
+    },
+    {
+      "front": "Definition: Vibecoding",
+      "back": "A development style where plain English descriptions are used to guide an AI to generate code."
+    },
+    {
+      "front": "Who coined the term 'vibecoding' in $2025$?",
+      "back": "Andrej Karpathy."
+    },
+    {
+      "front": "The core vibecoding workflow loop consists of three steps: Prompt, Verify, and _____.",
+      "back": "Iterate"
+    },
+    {
+      "front": "Why is the 'Verification' step critical in blockchain vibecoding?",
+      "back": "Blockchain transactions are often irreversible and mistakes can lead to permanent loss of funds."
+    },
+    {
+      "front": "What is the primary difference between Claude Code and standard chat-based AI tools?",
+      "back": "Claude Code can access the local file system and run commands in the terminal."
+    },
+    {
+      "front": "What is the Stellar Testnet?",
+      "back": "A complete copy of the network used for development where mistakes cost nothing."
+    },
+    {
+      "front": "How does Friendbot assist developers on the Stellar Testnet?",
+      "back": "It provides free test XLM to fund accounts for testing purposes."
+    },
+    {
+      "front": "What is the URL for the Stellar Testnet Horizon API server?",
+      "back": "https://horizon-testnet.stellar.org"
+    },
+    {
+      "front": "Which Stellar developer tool would you use to see the transaction history of a specific public key on the testnet?",
+      "back": "Stellar Expert."
+    },
+    {
+      "front": "In the vibecoding mindset, why is it said that 'Mistakes are free on testnet'?",
+      "back": "Testnet uses fake XLM and resets periodically, so errors have no real-world financial cost."
+    },
+    {
+      "front": "What software environment version is required to run Claude Code as per the Module 1 setup instructions?",
+      "back": "Node.js $v18$ or later."
+    },
+    {
+      "front": "What is the term for the process of creating a new account by sending it the minimum balance of XLM?",
+      "back": "Funding"
+    },
+    {
+      "front": "Instead of focusing on 'how' to write syntax, vibecoers are encouraged to think in _____.",
+      "back": "Goals"
+    },
+    {
+      "front": "Stellar's API server, used for querying the network and submitting transactions, is called _____.",
+      "back": "Horizon"
+    },
+    {
+      "front": "What is the 'Verification Imperative' for a vibecoer?",
+      "back": "Never deploy code that you do not fully understand."
+    }
+  ]
+}

@@ -1,0 +1,170 @@
+{
+  "name": "Bitcoin Transactions",
+  "children": [
+    {
+      "name": "Core Components",
+      "children": [
+        {
+          "name": "Inputs: Previous transaction sources"
+        },
+        {
+          "name": "Outputs: Recipient destinations and change"
+        },
+        {
+          "name": "Addresses: Unique wallet identifiers"
+        },
+        {
+          "name": "Private Keys: Secret ownership codes"
+        },
+        {
+          "name": "Public Keys: Paired cryptographic codes"
+        }
+      ]
+    },
+    {
+      "name": "Transaction Process",
+      "children": [
+        {
+          "name": "Step 1: Initiation",
+          "children": [
+            {
+              "name": "Set recipient address and amount"
+            },
+            {
+              "name": "Set transaction fee for miners"
+            },
+            {
+              "name": "Digital signing with private key"
+            }
+          ]
+        },
+        {
+          "name": "Step 2: Broadcasting",
+          "children": [
+            {
+              "name": "Wallet sends data to network nodes"
+            },
+            {
+              "name": "Nodes validate digital signatures"
+            },
+            {
+              "name": "Verified transactions enter mempool"
+            }
+          ]
+        },
+        {
+          "name": "Step 3: Confirmation",
+          "children": [
+            {
+              "name": "Miners solve Proof-of-Work puzzles"
+            },
+            {
+              "name": "Block added to public blockchain"
+            },
+            {
+              "name": "Multiple confirmations ensure security"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Wallet Types",
+      "children": [
+        {
+          "name": "Hot Wallets (Online)",
+          "children": [
+            {
+              "name": "Software/Mobile/Web based"
+            },
+            {
+              "name": "Convenient for frequent trades"
+            },
+            {
+              "name": "Higher hacking risk"
+            }
+          ]
+        },
+        {
+          "name": "Cold Wallets (Offline)",
+          "children": [
+            {
+              "name": "Hardware/USB/Paper"
+            },
+            {
+              "name": "Maximum security for storage"
+            },
+            {
+              "name": "Less convenient for daily use"
+            }
+          ]
+        },
+        {
+          "name": "Custodial vs Self-Custody",
+          "children": [
+            {
+              "name": "Exchanges hold private keys"
+            },
+            {
+              "name": "Self-custody: User controls keys"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Lightning Network (Layer 2)",
+      "children": [
+        {
+          "name": "Off-chain bidirectional payment channels"
+        },
+        {
+          "name": "Near-instant transaction speed"
+        },
+        {
+          "name": "Extremely low transaction fees"
+        },
+        {
+          "name": "Scalability: Millions of TPS"
+        },
+        {
+          "name": "Ideal for micropayments"
+        }
+      ]
+    },
+    {
+      "name": "Economic Milestones",
+      "children": [
+        {
+          "name": "Fixed supply: 21 million total"
+        },
+        {
+          "name": "Halving: Subsidy cuts every 4 years"
+        },
+        {
+          "name": "Final coin estimate: Year 2140"
+        },
+        {
+          "name": "Post-subsidy: Miners rely on fees"
+        }
+      ]
+    },
+    {
+      "name": "Efficiency Challenges",
+      "children": [
+        {
+          "name": "Privacy: Relationship/Value anonymity"
+        },
+        {
+          "name": "Security: Wormhole and 51% attacks"
+        },
+        {
+          "name": "Network: Congestion and high fees"
+        },
+        {
+          "name": "Liquidity: Channel capacity limits"
+        }
+      ]
+    }
+  ]
+}

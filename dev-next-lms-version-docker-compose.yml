@@ -1,0 +1,113 @@
+version: '3.9'
+
+services:
+
+  # ===== REVERSE PROXY (Caddy) =====
+  caddy:
+    image: caddy:2-alpine
+    restart: unless-stopped
+    ports:
+      - "80:80"
+      - "443:443"
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy_data:/data
+      - caddy_config:/config
+      - ./:/srv/static:ro    # LMS static files
+    depends_on:
+      - api
+    networks:
+      - web
+
+  # ===== BACKEND API =====
+  api:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    restart: unless-stopped
+    env_file: .env
+    environment:
+      DATABASE_URL: ${DATABASE_URL}
+      JWT_SECRET: ${JWT_SECRET}
+      JWT_REFRESH_SECRET: ${JWT_REFRESH_SECRET}
+      PORT: 3001
+      CLIENT_ORIGIN: ${CLIENT_ORIGIN}
+    depends_on:
+      postgres:
+        condition: service_healthy
+    networks:
+      - web
+      - internal
+
+  # ===== DATABASE =====
+  postgres:
+    image: postgres:16-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB}
+      POSTGRES_USER: ${POSTGRES_USER}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER} -d ${POSTGRES_DB}"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    networks:
+      - internal
+
+  # ===== ANALYTICS (Umami — self-hosted) =====
+  umami:
+    image: ghcr.io/umami-software/umami:postgresql-latest
+    restart: unless-stopped
+    environment:
+      DATABASE_URL: postgresql://${POSTGRES_USER}:${POSTGRES_PASSWORD}@postgres:5432/umami
+      DATABASE_TYPE: postgresql
+      APP_SECRET: ${JWT_SECRET}  # reuse for convenience
+    depends_on:
+      postgres:
+        condition: service_healthy
+    networks:
+      - web
+      - internal
+
+  # ===== COMMENTS (Remark42) =====
+  remark42:
+    image: umputun/remark42:latest
+    restart: unless-stopped
+    environment:
+      REMARK_URL: https://${DOMAIN}/comments
+      SECRET: ${JWT_SECRET}
+      STORE_BOLT_PATH: /srv/var/db
+      AUTH_ANON: "true"
+      AUTH_EMAIL_ENABLE: "true"
+    volumes:
+      - remark42_data:/srv/var
+    networks:
+      - web
+      - internal
+
+  # ===== SEARCH (Meilisearch) =====
+  meilisearch:
+    image: getmeili/meilisearch:latest
+    restart: unless-stopped
+    environment:
+      MEILI_NO_ANALYTICS: "true"
+      MEILI_ENV: production
+    volumes:
+      - meilisearch_data:/meili_data
+    networks:
+      - internal
+
+volumes:
+  caddy_data:
+  caddy_config:
+  postgres_data:
+  remark42_data:
+  meilisearch_data:
+
+networks:
+  web:
+  internal:
+    internal: true
