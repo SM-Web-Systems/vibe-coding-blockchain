@@ -1,0 +1,177 @@
+{
+  "name": "Ethereum Proof-of-Stake Consensus (Gasper)",
+  "children": [
+    {
+      "name": "Core Components",
+      "children": [
+        {
+          "name": "LMD GHOST",
+          "children": [
+            {
+              "name": "Fork Choice Rule"
+            },
+            {
+              "name": "Latest Message Driven"
+            },
+            {
+              "name": "Provides Liveness"
+            }
+          ]
+        },
+        {
+          "name": "Casper FFG",
+          "children": [
+            {
+              "name": "Finality Gadget"
+            },
+            {
+              "name": "Friendly Finality Gadget"
+            },
+            {
+              "name": "Provides Safety"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Network Actors",
+      "children": [
+        {
+          "name": "Nodes",
+          "children": [
+            {
+              "name": "Communication Backbone"
+            },
+            {
+              "name": "Validation of Consensus"
+            }
+          ]
+        },
+        {
+          "name": "Validators",
+          "children": [
+            {
+              "name": "32 ETH Stake"
+            },
+            {
+              "name": "Propose Blocks"
+            },
+            {
+              "name": "Cast Attestations"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Time Structure",
+      "children": [
+        {
+          "name": "Slot (12 Seconds)"
+        },
+        {
+          "name": "Epoch (32 Slots)"
+        },
+        {
+          "name": "Regulated Intervals"
+        }
+      ]
+    },
+    {
+      "name": "Consensus Currency",
+      "children": [
+        {
+          "name": "Blocks",
+          "children": [
+            {
+              "name": "Beacon State Updates"
+            },
+            {
+              "name": "Execution Payload"
+            }
+          ]
+        },
+        {
+          "name": "Attestations",
+          "children": [
+            {
+              "name": "LMD GHOST Votes"
+            },
+            {
+              "name": "Casper FFG Votes"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Security Mechanisms",
+      "children": [
+        {
+          "name": "Slashing",
+          "children": [
+            {
+              "name": "Prevents Equivocation"
+            },
+            {
+              "name": "Economic Penalty"
+            }
+          ]
+        },
+        {
+          "name": "Nothing-At-Stake Problem",
+          "children": [
+            {
+              "name": "Low Cost to Fork"
+            },
+            {
+              "name": "Mitigated by Slashing"
+            }
+          ]
+        },
+        {
+          "name": "Weak Subjectivity",
+          "children": [
+            {
+              "name": "Long-Range Attacks"
+            },
+            {
+              "name": "Checkpoints"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "2026 Outlook",
+      "children": [
+        {
+          "name": "Upgrades",
+          "children": [
+            {
+              "name": "Glamsterdam (PBS)"
+            },
+            {
+              "name": "Hegota (Verkle Trees)"
+            }
+          ]
+        },
+        {
+          "name": "Economic Drivers",
+          "children": [
+            {
+              "name": "Staking Yields"
+            },
+            {
+              "name": "Institutional RWA Flows"
+            },
+            {
+              "name": "ETF Flows"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

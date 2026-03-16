@@ -1,0 +1,203 @@
+{
+  "name": "Ethereum and Solidity Guide",
+  "children": [
+    {
+      "name": "Smart Contracts",
+      "children": [
+        {
+          "name": "Self-executing logic"
+        },
+        {
+          "name": "Immutable code"
+        },
+        {
+          "name": "Trustless execution"
+        },
+        {
+          "name": "Vending machine analogy"
+        },
+        {
+          "name": "Transparent and public"
+        }
+      ]
+    },
+    {
+      "name": "Ethereum Platform",
+      "children": [
+        {
+          "name": "Turing-complete blockchain"
+        },
+        {
+          "name": "Ethereum Virtual Machine (EVM)"
+        },
+        {
+          "name": "Ether (ETH) native currency"
+        },
+        {
+          "name": "Proof of Stake consensus"
+        },
+        {
+          "name": "Layer 2 scaling (Rollups)"
+        }
+      ]
+    },
+    {
+      "name": "Solidity Programming",
+      "children": [
+        {
+          "name": "Core Constructs",
+          "children": [
+            {
+              "name": "Pragma version"
+            },
+            {
+              "name": "Contract definition"
+            },
+            {
+              "name": "State variables"
+            },
+            {
+              "name": "Functions and modifiers"
+            }
+          ]
+        },
+        {
+          "name": "Data Types",
+          "children": [
+            {
+              "name": "Value types (uint, bool, address)"
+            },
+            {
+              "name": "Reference types (mapping, struct, array)"
+            },
+            {
+              "name": "Enums"
+            }
+          ]
+        },
+        {
+          "name": "Visibility",
+          "children": [
+            {
+              "name": "Public"
+            },
+            {
+              "name": "Private"
+            },
+            {
+              "name": "Internal"
+            },
+            {
+              "name": "External"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Security Best Practices",
+      "children": [
+        {
+          "name": "Reentrancy guards"
+        },
+        {
+          "name": "Checks-Effects-Interactions pattern"
+        },
+        {
+          "name": "Input validation"
+        },
+        {
+          "name": "Access control (onlyOwner)"
+        },
+        {
+          "name": "Avoid tx.origin for auth"
+        },
+        {
+          "name": "Secure oracle integration"
+        },
+        {
+          "name": "Safe external calls"
+        }
+      ]
+    },
+    {
+      "name": "Gas and Economics",
+      "children": [
+        {
+          "name": "Computational fuel"
+        },
+        {
+          "name": "Gas limit and price"
+        },
+        {
+          "name": "Gwei units"
+        },
+        {
+          "name": "EIP-1559 fee burning"
+        }
+      ]
+    },
+    {
+      "name": "Development Ecosystem",
+      "children": [
+        {
+          "name": "Tools",
+          "children": [
+            {
+              "name": "Remix Online IDE"
+            },
+            {
+              "name": "Hardhat and Truffle"
+            },
+            {
+              "name": "Foundry testing"
+            },
+            {
+              "name": "Slither static analysis"
+            },
+            {
+              "name": "MetaMask wallet"
+            }
+          ]
+        },
+        {
+          "name": "Token Standards",
+          "children": [
+            {
+              "name": "ERC-20 (Fungible)"
+            },
+            {
+              "name": "ERC-721 (NFTs)"
+            },
+            {
+              "name": "ERC-1155 (Multi-token)"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Common Vulnerabilities",
+      "children": [
+        {
+          "name": "Reentrancy"
+        },
+        {
+          "name": "Logic errors"
+        },
+        {
+          "name": "Integer overflow/underflow"
+        },
+        {
+          "name": "Oracle manipulation"
+        },
+        {
+          "name": "Flash loan attacks"
+        },
+        {
+          "name": "Timestamp manipulation"
+        }
+      ]
+    }
+  ]
+}

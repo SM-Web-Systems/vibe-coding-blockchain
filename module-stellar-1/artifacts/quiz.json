@@ -1,0 +1,265 @@
+{
+  "title": "Stellar Quiz",
+  "questions": [
+    {
+      "question": "What is the primary mission of the Stellar network as described in the foundations module?",
+      "answerOptions": [
+        {
+          "text": "Providing equitable access to the global financial system through financial inclusion.",
+          "isCorrect": true,
+          "rationale": "Stellar is specifically designed to bridge the gap for the 1.4 billion unbanked individuals by providing fast, low-cost access to financial services regardless of location."
+        },
+        {
+          "text": "Serving as a high-value store of wealth similar to 'digital gold'.",
+          "isCorrect": false,
+          "rationale": "While some blockchains focus on being a store of value, Stellar's architecture is optimized for high-frequency, low-cost transactions rather than passive holding."
+        },
+        {
+          "text": "Creating a centralized platform for government-regulated banking only.",
+          "isCorrect": false,
+          "rationale": "Stellar is an open-source and decentralized network, meaning it is not controlled by a single government or central entity."
+        },
+        {
+          "text": "Replacing all existing smart contract platforms with a Rust-only ecosystem.",
+          "isCorrect": false,
+          "rationale": "Although Stellar added Soroban for smart contracts, its core mission remains focused on financial transactions and cross-border payments."
+        }
+      ],
+      "hint": "Consider the specific demographic that Stellar aims to help by lowering the barriers to entry for global money movement."
+    },
+    {
+      "question": "In the context of Stellar accounts, what is the 'minimum balance' requirement for an account to exist on the network?",
+      "answerOptions": [
+        {
+          "text": "$1$ XLM",
+          "isCorrect": true,
+          "rationale": "The protocol requires a base reserve of $1$ XLM to prevent ledger bloat and ensure that accounts have a stake in the network's resources."
+        },
+        {
+          "text": "$10$ XLM",
+          "isCorrect": false,
+          "rationale": "While higher balances are useful for multiple trustlines, the base minimum required to simply fund an account is lower."
+        },
+        {
+          "text": "$0.5$ XLM",
+          "isCorrect": false,
+          "rationale": "This value is below the current protocol requirement for maintaining a basic account on the Stellar network."
+        },
+        {
+          "text": "$0$ XLM",
+          "isCorrect": false,
+          "rationale": "Stellar requires a positive balance of native tokens to exist on the ledger, which serves as a deterrent against creating millions of empty accounts."
+        }
+      ],
+      "hint": "Think of the smallest whole number of Lumens required to keep an account active on the ledger."
+    },
+    {
+      "question": "Which component of a Stellar account functions as your 'password' and must never be shared with others?",
+      "answerOptions": [
+        {
+          "text": "Secret key",
+          "isCorrect": true,
+          "rationale": "The secret key is used to sign transactions and prove ownership; anyone with access to it has full control over the account's funds."
+        },
+        {
+          "text": "Public key",
+          "isCorrect": false,
+          "rationale": "The public key is your account address and is intended to be shared so that others can send you funds or look up your account on the blockchain."
+        },
+        {
+          "text": "Asset code",
+          "isCorrect": false,
+          "rationale": "Asset codes are identifiers for tokens (like USDC) and do not grant access to the account itself."
+        },
+        {
+          "text": "Transaction hash",
+          "isCorrect": false,
+          "rationale": "A transaction hash is a unique ID for a specific network event that has already occurred, not a credential for accessing an account."
+        }
+      ],
+      "hint": "Identify which part of the keypair is used for authorization rather than identification."
+    },
+    {
+      "question": "What is the role of an 'Anchor' within the Stellar ecosystem?",
+      "answerOptions": [
+        {
+          "text": "Acting as a bridge between traditional currencies and digital tokens on Stellar.",
+          "isCorrect": true,
+          "rationale": "Anchors facilitate the 'on-off ramp' process by accepting fiat currency and issuing a 1:1 digital representation of that value on the blockchain."
+        },
+        {
+          "text": "Securing the network by validating every transaction through Proof of Work.",
+          "isCorrect": false,
+          "rationale": "Stellar uses a unique consensus protocol rather than the mining-heavy Proof of Work system found in Bitcoin."
+        },
+        {
+          "text": "Providing the 'Friendbot' service to give out free XLM on the mainnet.",
+          "isCorrect": false,
+          "rationale": "Friendbot is exclusively for the testnet environment and is not a service provided by commercial anchors."
+        },
+        {
+          "text": "Serving as the sole developer of the Stellar JavaScript SDK.",
+          "isCorrect": false,
+          "rationale": "The SDK is an open-source tool, and while many contribute, anchors are focused on financial services rather than software library maintenance."
+        }
+      ],
+      "hint": "Think about how real-world money like Dollars or Euros enters the digital network."
+    },
+    {
+      "question": "According to the vibecoding methodology, what is the 'Verification Imperative'?",
+      "answerOptions": [
+        {
+          "text": "The rule that you must never deploy code you do not understand because blockchain transactions are irreversible.",
+          "isCorrect": true,
+          "rationale": "Because mistakes in financial code can lead to permanent loss of funds, the developer's primary role shifts from writing syntax to understanding and verifying AI-generated output."
+        },
+        {
+          "text": "The requirement to have a professional programmer review every line of AI code.",
+          "isCorrect": false,
+          "rationale": "Vibecoding is designed to empower beginners to build independently, provided they take responsibility for understanding the logic themselves."
+        },
+        {
+          "text": "The process of checking if the transaction fee was exactly $0.00001$ XLM.",
+          "isCorrect": false,
+          "rationale": "While transaction fees are important, the verification imperative refers to the broader safety and logic of the entire codebase."
+        },
+        {
+          "text": "The step where Claude Code checks your API key for validity.",
+          "isCorrect": false,
+          "rationale": "API key validation is a technical setup step, not the core philosophical approach to ensuring safe and accurate code deployment."
+        }
+      ],
+      "hint": "Consider the risks associated with the permanent and financial nature of blockchain transactions."
+    },
+    {
+      "question": "What must an account establish before it is allowed to hold a custom asset like USDC or a company token?",
+      "answerOptions": [
+        {
+          "text": "A trustline",
+          "isCorrect": true,
+          "rationale": "Trustlines are an anti-spam feature that requires a user to explicitly opt-in to holding a specific asset from a specific issuer."
+        },
+        {
+          "text": "A smart contract",
+          "isCorrect": false,
+          "rationale": "While smart contracts can interact with assets, they are not required for the simple act of holding a token on Stellar."
+        },
+        {
+          "text": "A secondary public key",
+          "isCorrect": false,
+          "rationale": "Each account uses its own primary public key to hold all assets it has established trust for."
+        },
+        {
+          "text": "A direct connection to Friendbot",
+          "isCorrect": false,
+          "rationale": "Friendbot is only for obtaining test XLM and has no role in the trust mechanics of other assets."
+        }
+      ],
+      "hint": "Think of this as a 'digital handshake' between your account and the issuer of a token."
+    },
+    {
+      "question": "How long does a typical transaction take to settle on the Stellar network?",
+      "answerOptions": [
+        {
+          "text": "$3$ to $5$ seconds",
+          "isCorrect": true,
+          "rationale": "Stellar is optimized for speed, allowing transactions to achieve finality in just a few seconds, which is essential for retail payments."
+        },
+        {
+          "text": "$10$ to $15$ minutes",
+          "isCorrect": false,
+          "rationale": "This timeframe is more characteristic of slower blockchains like Bitcoin, whereas Stellar was built for rapid movement of value."
+        },
+        {
+          "text": "$3$ to $5$ business days",
+          "isCorrect": false,
+          "rationale": "This represents the speed of traditional international banking (SWIFT), which Stellar aims to disrupt with its near-instant settlement."
+        },
+        {
+          "text": "Exactly $1$ minute",
+          "isCorrect": false,
+          "rationale": "Stellar operates much faster than the typical one-minute block times found in many older blockchain protocols."
+        }
+      ],
+      "hint": "The network's speed is comparable to tapping a credit card at a store."
+    },
+    {
+      "question": "Which tool would you use to visually build a transaction or generate a keypair without writing any code?",
+      "answerOptions": [
+        {
+          "text": "Stellar Laboratory",
+          "isCorrect": true,
+          "rationale": "The Laboratory is a browser-based suite of tools designed for developers to interact with the network manually and learn its operations."
+        },
+        {
+          "text": "Stellar Expert",
+          "isCorrect": false,
+          "rationale": "Stellar Expert is a blockchain explorer used for viewing data that has already been recorded, rather than building and submitting new transactions."
+        },
+        {
+          "text": "Claude Code",
+          "isCorrect": false,
+          "rationale": "While Claude Code can help you build transactions, it is a terminal-based tool that involves coding rather than a visual web interface."
+        },
+        {
+          "text": "Horizon",
+          "isCorrect": false,
+          "rationale": "Horizon is the API server that apps talk to; it is a backend component rather than a visual frontend tool for humans."
+        }
+      ],
+      "hint": "This tool is described as the 'perfect starting point' for testing network features manually."
+    },
+    {
+      "question": "What is the specific sequence of the 'Core Loop' in the vibecoding workflow?",
+      "answerOptions": [
+        {
+          "text": "Prompt $\\rightarrow$ Verify $\\rightarrow$ Iterate",
+          "isCorrect": true,
+          "rationale": "This loop emphasizes describing the goal, checking the AI's work for accuracy and security, and then refining the results through further conversation."
+        },
+        {
+          "text": "Write $\\rightarrow$ Compile $\\rightarrow$ Deploy",
+          "isCorrect": false,
+          "rationale": "This is the traditional software development lifecycle, which vibecoding replaces with natural language interaction."
+        },
+        {
+          "text": "Trust $\\rightarrow$ Deploy $\\rightarrow$ Fix",
+          "isCorrect": false,
+          "rationale": "This sequence is dangerous in blockchain, as deploying without verification can lead to irreversible financial errors."
+        },
+        {
+          "text": "Search $\\rightarrow$ Copy $\\rightarrow$ Paste",
+          "isCorrect": false,
+          "rationale": "Vibecoding involves generating custom logic through dialogue with an AI, rather than just finding existing snippets online."
+        }
+      ],
+      "hint": "It starts with a natural language description and ends with refining the output."
+    },
+    {
+      "question": "Which of the following is true regarding the Stellar Testnet?",
+      "answerOptions": [
+        {
+          "text": "Mistakes are free because the network uses 'fake' XLM provided by Friendbot.",
+          "isCorrect": true,
+          "rationale": "The Testnet is a sandbox environment where developers can break things and experiment without risking real-world assets."
+        },
+        {
+          "text": "It is a permanent ledger that never resets its data.",
+          "isCorrect": false,
+          "rationale": "The Testnet resets periodically, meaning any accounts or data created there are temporary and will eventually be cleared."
+        },
+        {
+          "text": "You must pay real USD to get test Lumens for development.",
+          "isCorrect": false,
+          "rationale": "Test XLM has no real-world value and is provided for free to anyone building on the network."
+        },
+        {
+          "text": "Transactions on the testnet are much slower than on the mainnet.",
+          "isCorrect": false,
+          "rationale": "The Testnet is designed to mimic the behavior of the Mainnet, including its $3$ to $5$ second settlement times."
+        }
+      ],
+      "hint": "Consider the cost of failure in a development environment compared to the real network."
+    }
+  ]
+}

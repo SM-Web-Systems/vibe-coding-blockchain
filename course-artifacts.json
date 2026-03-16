@@ -1,0 +1,95 @@
+{
+  "modules": [
+    {
+      "module": 1,
+      "title": "Introduction to Blockchain",
+      "notebook_id": "5a7b3a9a-8c3d-42cc-a253-023c868e10e2",
+      "dir": "module-1-intro",
+      "artifacts": {
+        "mind_map": "c8349dbb-ba23-481a-b528-ddbba4cc8366",
+        "study_guide": "fe0b3fa2-7520-4be0-903d-de784352abe6",
+        "quiz": "f0cabe1a-e8c3-4f9c-b9c0-dd6668c9eb1a",
+        "flashcards": "ef604641-bf67-4e3a-a9a2-7bdba0f38ea4",
+        "audio": "2f017e39-707f-4775-973f-425942ce3d13"
+      }
+    },
+    {
+      "module": 2,
+      "title": "Technical Foundations",
+      "notebook_id": "6470bfa1-540b-4cc6-af07-d6c04d195e22",
+      "dir": "module-2-technical",
+      "artifacts": {
+        "mind_map": "49829b03-3da6-46be-98ba-be509a624f71",
+        "study_guide": "2f19c63d-23e9-4971-83a1-f32fbde8bcae",
+        "quiz": "8f913eb7-e730-46a1-8c59-ac38b2f7582e",
+        "flashcards": "00e0976b-c859-4fe7-8419-7ab3f8a473b8",
+        "audio": "89b81ff9-3be6-404b-9d8f-7e1669294828"
+      }
+    },
+    {
+      "module": 3,
+      "title": "Bitcoin & Cryptocurrencies",
+      "notebook_id": "8f6ee09a-51be-4b9a-ae94-de870ba75376",
+      "dir": "module-3-bitcoin",
+      "artifacts": {
+        "mind_map": "a95537c9-8d3e-4bf1-9c9a-d2b8971e4cc6",
+        "study_guide": "eb71312e-0898-418d-a1e7-8f2d79de90cb",
+        "quiz": "e8f814bb-f2a8-42e9-beaf-c44cbf254514",
+        "flashcards": "29398ac7-ff4d-4ce1-82ee-eff47244a0ed",
+        "audio": "53f32893-2c18-4c0b-a7cf-26ae33496c09"
+      }
+    },
+    {
+      "module": 4,
+      "title": "Smart Contracts & Ethereum",
+      "notebook_id": "a5734b3c-c1db-451c-9131-1139ad663475",
+      "dir": "module-4-smart-contracts",
+      "artifacts": {
+        "mind_map": "2c881662-61fb-421b-9237-24398c31bde5",
+        "study_guide": "af957879-2270-4052-af02-03543fbec2d3",
+        "quiz": "ba91a66e-7cba-4034-8d68-54c4d7e3977a",
+        "flashcards": "10bfeba4-b84c-4f37-a6ba-60b22505df8c",
+        "audio": "21c3da0b-0a73-448d-8d5d-3f0b7a8073d7"
+      }
+    },
+    {
+      "module": 5,
+      "title": "DeFi & NFTs",
+      "notebook_id": "80e2b06a-4299-4179-bf1e-3b524ea38cc1",
+      "dir": "module-5-defi-nfts",
+      "artifacts": {
+        "mind_map": "99599a01-7e4e-42bc-ba67-2a1c2b8d8ab9",
+        "study_guide": "a5e0a59c-2b1f-4f41-8f41-875eb884d1f4",
+        "quiz": "b0d73980-dc26-43e9-8a48-90393febd0a0",
+        "flashcards": "7457fbc5-4e1e-4e98-9b46-09e13b7925f4",
+        "audio": "8d349147-5808-4e50-971a-175fd7847172"
+      }
+    },
+    {
+      "module": 6,
+      "title": "Enterprise & Use Cases",
+      "notebook_id": "4001e78c-4c6f-4c99-b3ca-a208cc623e01",
+      "dir": "module-6-enterprise",
+      "artifacts": {
+        "mind_map": "c4c41202-422a-475a-a6be-1a54d19c6bea",
+        "study_guide": "a28591d2-a2c7-4312-84fc-2df57ca99fa4",
+        "quiz": "af555b7e-e383-418b-ab98-e41d47860212",
+        "flashcards": "e2c48e15-2a20-4438-a8c6-f61a28faab45",
+        "audio": "PENDING_RETRY"
+      }
+    },
+    {
+      "module": 7,
+      "title": "Regulation & Future",
+      "notebook_id": "2db97bd2-0c35-4635-8f76-f39b64731322",
+      "dir": "module-7-future",
+      "artifacts": {
+        "mind_map": "94fe49d3-8618-4de0-938d-8f740dff0120",
+        "study_guide": "0d3d0e4b-7f8b-4dd0-9bff-5982f3c818f7",
+        "quiz": "22b23724-7354-43c4-b0fd-623b423962fa",
+        "flashcards": "1a65edca-64bf-43f1-8c16-c3f62a418254",
+        "audio": "PENDING_RETRY"
+      }
+    }
+  ]
+}

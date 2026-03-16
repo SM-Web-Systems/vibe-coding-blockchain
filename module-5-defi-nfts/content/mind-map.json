@@ -1,0 +1,213 @@
+{
+  "name": "Blockchain Interoperability and Ecosystems",
+  "children": [
+    {
+      "name": "Blockchain Interoperability",
+      "children": [
+        {
+          "name": "Core Components",
+          "children": [
+            {
+              "name": "Cross-chain Protocols"
+            },
+            {
+              "name": "Sidechains"
+            },
+            {
+              "name": "Blockchain Bridges"
+            },
+            {
+              "name": "Atomic Swaps"
+            }
+          ]
+        },
+        {
+          "name": "Popular Solutions",
+          "children": [
+            {
+              "name": "Chainlink CCIP"
+            },
+            {
+              "name": "Wormhole"
+            },
+            {
+              "name": "Cosmos IBC"
+            },
+            {
+              "name": "Axelar GMP"
+            }
+          ]
+        },
+        {
+          "name": "Key Benefits",
+          "children": [
+            {
+              "name": "Reduced Fragmentation"
+            },
+            {
+              "name": "Enhanced Scalability"
+            },
+            {
+              "name": "Improved User Experience"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Restaking Landscape",
+      "children": [
+        {
+          "name": "EigenLayer",
+          "children": [
+            {
+              "name": "Pooled Security"
+            },
+            {
+              "name": "Actively Validated Services (AVS)"
+            },
+            {
+              "name": "EigenDA"
+            }
+          ]
+        },
+        {
+          "name": "Liquid Restaking (LRT)",
+          "children": [
+            {
+              "name": "Ether.fi"
+            },
+            {
+              "name": "Puffer Finance"
+            },
+            {
+              "name": "Kelp DAO"
+            },
+            {
+              "name": "Renzo"
+            }
+          ]
+        },
+        {
+          "name": "Multi-chain Shared Security",
+          "children": [
+            {
+              "name": "Babylon (Bitcoin)"
+            },
+            {
+              "name": "Picasso (Solana)"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "DeFi vs. Traditional Finance",
+      "children": [
+        {
+          "name": "Key Mechanisms",
+          "children": [
+            {
+              "name": "Automated Market Makers (AMM)"
+            },
+            {
+              "name": "Over-collateralized Lending"
+            },
+            {
+              "name": "Flash Loans"
+            },
+            {
+              "name": "Yield Farming"
+            }
+          ]
+        },
+        {
+          "name": "TradFi Equivalents",
+          "children": [
+            {
+              "name": "DEX vs. Stock Exchange"
+            },
+            {
+              "name": "Lending Protocols vs. Bank Loans"
+            },
+            {
+              "name": "Stablecoins vs. SWIFT/Visa"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "NFTs and Digital Assets",
+      "children": [
+        {
+          "name": "Use Cases",
+          "children": [
+            {
+              "name": "Digital Art & Collectibles"
+            },
+            {
+              "name": "Gaming Ownership"
+            },
+            {
+              "name": "Music Royalties"
+            },
+            {
+              "name": "Real-World Asset Tokenization"
+            }
+          ]
+        },
+        {
+          "name": "Royalty Designs",
+          "children": [
+            {
+              "name": "Allowlists & Blocklists"
+            },
+            {
+              "name": "Staking Mechanisms"
+            },
+            {
+              "name": "Right of Reclaim"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Industry Challenges & Risks",
+      "children": [
+        {
+          "name": "Technical Risks",
+          "children": [
+            {
+              "name": "Smart Contract Vulnerabilities"
+            },
+            {
+              "name": "Oracle Manipulation"
+            },
+            {
+              "name": "Bridge Hacks"
+            }
+          ]
+        },
+        {
+          "name": "Market & Regulatory",
+          "children": [
+            {
+              "name": "Extreme Volatility"
+            },
+            {
+              "name": "Impermanent Loss"
+            },
+            {
+              "name": "Regulatory Scrutiny"
+            },
+            {
+              "name": "Counterparty Risk"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

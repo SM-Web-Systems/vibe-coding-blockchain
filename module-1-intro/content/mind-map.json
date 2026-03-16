@@ -1,0 +1,187 @@
+{
+  "name": "Blockchain Technology",
+  "children": [
+    {
+      "name": "Foundational Concepts",
+      "children": [
+        {
+          "name": "Shared Immutable Ledger"
+        },
+        {
+          "name": "Decentralized Network"
+        },
+        {
+          "name": "Cryptographic Proof"
+        },
+        {
+          "name": "Consensus Mechanisms"
+        }
+      ]
+    },
+    {
+      "name": "Historical Evolution",
+      "children": [
+        {
+          "name": "Origins (1990s)",
+          "children": [
+            {
+              "name": "Stuart Haber & Scott Stornetta"
+            },
+            {
+              "name": "Digital Document Timestamping"
+            }
+          ]
+        },
+        {
+          "name": "Bitcoin Emergence (2008-2009)",
+          "children": [
+            {
+              "name": "Satoshi Nakamoto Whitepaper"
+            },
+            {
+              "name": "Genesis Block Mined"
+            },
+            {
+              "name": "Peer-to-Peer Cash System"
+            }
+          ]
+        },
+        {
+          "name": "Ethereum & Smart Contracts (2014-2015)",
+          "children": [
+            {
+              "name": "Vitalik Buterin"
+            },
+            {
+              "name": "Programmable Blockchain"
+            },
+            {
+              "name": "Decentralized Applications (dApps)"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Technical Components",
+      "children": [
+        {
+          "name": "Security Layers",
+          "children": [
+            {
+              "name": "SHA-256 Hashing"
+            },
+            {
+              "name": "Public/Private Key Cryptography"
+            },
+            {
+              "name": "Digital Signatures"
+            }
+          ]
+        },
+        {
+          "name": "Mining & Validation",
+          "children": [
+            {
+              "name": "Proof of Work (PoW)"
+            },
+            {
+              "name": "Proof of Stake (PoS)"
+            },
+            {
+              "name": "Nodes and Validators"
+            }
+          ]
+        },
+        {
+          "name": "Data Structure",
+          "children": [
+            {
+              "name": "Chained Blocks"
+            },
+            {
+              "name": "Merkle Trees"
+            },
+            {
+              "name": "Distributed Database"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Network Types",
+      "children": [
+        {
+          "name": "Public (Permissionless)"
+        },
+        {
+          "name": "Private (Managed)"
+        },
+        {
+          "name": "Permissioned (Restricted)"
+        },
+        {
+          "name": "Consortium (Collaborative)"
+        }
+      ]
+    },
+    {
+      "name": "Future Trends (2026-2030)",
+      "children": [
+        {
+          "name": "Modular Architectures"
+        },
+        {
+          "name": "Zero-Knowledge Proofs (ZKPs)"
+        },
+        {
+          "name": "Real-World Asset Tokenization"
+        },
+        {
+          "name": "Blockchain-AI Integration"
+        },
+        {
+          "name": "Decentralized Identity (DIDs)"
+        }
+      ]
+    },
+    {
+      "name": "Industry Applications",
+      "children": [
+        {
+          "name": "Finance & Payments"
+        },
+        {
+          "name": "Supply Chain Traceability"
+        },
+        {
+          "name": "Healthcare Data Management"
+        },
+        {
+          "name": "Digital Voting Systems"
+        },
+        {
+          "name": "Real Estate Titles"
+        }
+      ]
+    },
+    {
+      "name": "Core Benefits",
+      "children": [
+        {
+          "name": "Transparency & Auditability"
+        },
+        {
+          "name": "Operational Efficiency"
+        },
+        {
+          "name": "Reduced Intermediary Costs"
+        },
+        {
+          "name": "Data Integrity"
+        }
+      ]
+    }
+  ]
+}

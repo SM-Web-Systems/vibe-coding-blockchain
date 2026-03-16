@@ -1,0 +1,136 @@
+{
+  "name": "Stellar Remittance Application",
+  "children": [
+    {
+      "name": "Core Features",
+      "children": [
+        {
+          "name": "Global Money Transfer"
+        },
+        {
+          "name": "Multi-Currency Conversion"
+        },
+        {
+          "name": "Freighter Wallet Auth"
+        },
+        {
+          "name": "Real-time Exchange Rates"
+        },
+        {
+          "name": "Transaction History SSE"
+        },
+        {
+          "name": "Soroban Escrow"
+        }
+      ]
+    },
+    {
+      "name": "Technical Architecture",
+      "children": [
+        {
+          "name": "Frontend Stack",
+          "children": [
+            {
+              "name": "React + Vite"
+            },
+            {
+              "name": "Tailwind CSS"
+            },
+            {
+              "name": "Stellar SDK"
+            }
+          ]
+        },
+        {
+          "name": "Stellar Integration",
+          "children": [
+            {
+              "name": "Horizon API"
+            },
+            {
+              "name": "Soroban RPC"
+            },
+            {
+              "name": "Path Payments"
+            },
+            {
+              "name": "DEX Order Books"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Key Components",
+      "children": [
+        {
+          "name": "StellarContext",
+          "children": [
+            {
+              "name": "Network Toggle"
+            },
+            {
+              "name": "PublicKey Management"
+            }
+          ]
+        },
+        {
+          "name": "RemittanceForm",
+          "children": [
+            {
+              "name": "Asset Selection"
+            },
+            {
+              "name": "Address Validation"
+            },
+            {
+              "name": "Transaction Signing"
+            }
+          ]
+        },
+        {
+          "name": "EscrowPanel",
+          "children": [
+            {
+              "name": "Arbiter Approval"
+            },
+            {
+              "name": "Status Tracking"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Security & Best Practices",
+      "children": [
+        {
+          "name": "Input Validation"
+        },
+        {
+          "name": "Slippage Protection (destMin)"
+        },
+        {
+          "name": "Error Code Handling"
+        },
+        {
+          "name": "Timeout Settings"
+        }
+      ]
+    },
+    {
+      "name": "Deployment",
+      "children": [
+        {
+          "name": "Vercel Hosting"
+        },
+        {
+          "name": "IPFS via Pinata"
+        },
+        {
+          "name": "Environment Variables"
+        }
+      ]
+    }
+  ]
+}

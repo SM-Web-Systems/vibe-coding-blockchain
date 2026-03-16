@@ -1,0 +1,124 @@
+{
+  "name": "Stellar Security & Production Best Practices",
+  "children": [
+    {
+      "name": "Security Mindset",
+      "children": [
+        {
+          "name": "Irreversible transactions"
+        },
+        {
+          "name": "Immutable smart contracts"
+        },
+        {
+          "name": "Public transparency"
+        },
+        {
+          "name": "Vibecoding workflow (Build, Review, Fix, Test)"
+        }
+      ]
+    },
+    {
+      "name": "Key Management",
+      "children": [
+        {
+          "name": "Never handle user secret keys"
+        },
+        {
+          "name": "Use Freighter for browser apps"
+        },
+        {
+          "name": "Environment variables for backends"
+        },
+        {
+          "name": "Role separation (Issuer, Distributor, Hot Wallet)"
+        }
+      ]
+    },
+    {
+      "name": "Input Validation",
+      "children": [
+        {
+          "name": "Address validation (StrKey)"
+        },
+        {
+          "name": "Amount validation (7 decimals max)"
+        },
+        {
+          "name": "Memo validation (28-byte limit)"
+        },
+        {
+          "name": "Asset code validation (1-12 alphanumeric)"
+        }
+      ]
+    },
+    {
+      "name": "Soroban Contract Security",
+      "children": [
+        {
+          "name": "Mandatory require_auth()"
+        },
+        {
+          "name": "Checked integer arithmetic (no overflow)"
+        },
+        {
+          "name": "Initialisation guards"
+        },
+        {
+          "name": "Immutable admin pattern"
+        },
+        {
+          "name": "Persistent vs Instance storage"
+        }
+      ]
+    },
+    {
+      "name": "Transaction Safety",
+      "children": [
+        {
+          "name": "Set mandatory timebounds/timeouts"
+        },
+        {
+          "name": "Simulate before submission"
+        },
+        {
+          "name": "Graceful Horizon error handling"
+        }
+      ]
+    },
+    {
+      "name": "Testing and Deployment",
+      "children": [
+        {
+          "name": "Testnet-first workflow"
+        },
+        {
+          "name": "Adversarial test cases"
+        },
+        {
+          "name": "Network configuration modules"
+        },
+        {
+          "name": "Pre-mainnet checklist"
+        }
+      ]
+    },
+    {
+      "name": "Monitoring & Observability",
+      "children": [
+        {
+          "name": "Horizon SSE for account watching"
+        },
+        {
+          "name": "Real-time payment logging"
+        },
+        {
+          "name": "Threshold alerting"
+        },
+        {
+          "name": "Stellar Expert transparency"
+        }
+      ]
+    }
+  ]
+}

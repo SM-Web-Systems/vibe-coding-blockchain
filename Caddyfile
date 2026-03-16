@@ -1,0 +1,52 @@
+# Blockchain Academy — Caddy reverse proxy config
+# Replace {$DOMAIN} with your actual domain in .env
+
+{$DOMAIN} {
+  # Serve LMS static files
+  root * /srv/static
+  file_server {
+    index index.html
+  }
+
+  # API routes → backend
+  handle /api/* {
+    uri strip_prefix /api
+    reverse_proxy api:3001
+  }
+
+  # Analytics
+  handle /analytics/* {
+    reverse_proxy umami:3000
+  }
+
+  # Comments
+  handle /comments/* {
+    reverse_proxy remark42:8080
+  }
+
+  # Security headers
+  header {
+    X-Content-Type-Options nosniff
+    X-Frame-Options DENY
+    Referrer-Policy strict-origin-when-cross-origin
+    Permissions-Policy "geolocation=(), camera=(), microphone=()"
+    -Server
+  }
+
+  # Cache static assets
+  @static {
+    path *.css *.js *.png *.jpg *.mp3 *.mp4 *.woff2 *.json
+    not path /manifest.json /sw.js
+  }
+  header @static Cache-Control "public, max-age=31536000, immutable"
+
+  # Never cache HTML or service worker
+  @nocache {
+    path *.html /sw.js /manifest.json
+  }
+  header @nocache Cache-Control "no-cache, must-revalidate"
+
+  encode gzip
+
+  tls {$ACME_EMAIL}
+}
