@@ -249,6 +249,25 @@ function parseQuiz(markdown) {
 }
 
 function initQuiz(container, questions, moduleId) {
+  // Fisher-Yates: sort(() => Math.random() - 0.5) is NOT a uniform shuffle
+  // (V8's sort is biased toward small permutations for tiny arrays), which
+  // left correct answers landing disproportionately on certain options.
+  function shuffle(arr) {
+    const a = [...arr];
+    for (let i = a.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [a[i], a[j]] = [a[j], a[i]];
+    }
+    return a;
+  }
+
+  // Randomize question order and option order (per attempt) so the answer
+  // position can't be memorized; correctIndex is remapped to match.
+  questions = shuffle(questions).map(q => {
+    const order = shuffle(q.options.map((_, i) => i));
+    return { ...q, options: order.map(i => q.options[i]), correctIndex: order.indexOf(q.correctIndex) };
+  });
+
   let current = 0, score = 0, answered = false;
   const savedScore = loadProgress(`quiz_${moduleId}`, null);
 
