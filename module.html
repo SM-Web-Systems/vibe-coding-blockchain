@@ -11,12 +11,12 @@
 
 <nav>
   <div class="container nav-inner">
-    <a href="index.html" class="nav-logo" style="text-decoration:none">
+    <a href="index.html" class="nav-logo" id="nav-logo" style="text-decoration:none">
       <div class="logo-icon">🔗</div>
-      Blockchain Academy
+      <span id="nav-brand">Blockchain Academy</span>
     </a>
     <div class="nav-links">
-      <a href="index.html">← All Modules</a>
+      <a href="index.html" id="nav-back">← All Modules</a>
     </div>
   </div>
 </nav>
@@ -24,7 +24,7 @@
 <div class="module-header">
   <div class="container">
     <div class="module-breadcrumb">
-      <a href="index.html">Blockchain Academy</a> / <span id="breadcrumb-title">Loading...</span>
+      <a href="index.html" id="breadcrumb-course">Blockchain Academy</a> / <span id="breadcrumb-title">Loading...</span>
     </div>
     <h1 id="module-title">Loading...</h1>
     <p id="module-subtitle" style="color:var(--text2)"></p>
@@ -36,6 +36,7 @@
   <div class="container">
     <div class="tabs">
       <button class="tab active" data-tab="lesson"><span class="tab-icon">📖</span> Lesson</button>
+      <button class="tab" data-tab="lectures" id="lectures-tab" style="display:none"><span class="tab-icon">🎓</span> MIT Lectures</button>
       <button class="tab" data-tab="video"><span class="tab-icon">🎬</span> Video</button>
       <button class="tab" data-tab="audio"><span class="tab-icon">🎙️</span> Audio</button>
       <button class="tab" data-tab="infographic"><span class="tab-icon">🖼️</span> Infographic</button>
@@ -55,6 +56,15 @@
   <div class="container">
     <div class="prose" id="lesson-content">
       <div class="loading"><div class="spinner"></div> Loading lesson...</div>
+    </div>
+  </div>
+</div>
+
+<!-- MIT LECTURES + LECTURE NOTES -->
+<div id="panel-lectures" class="panel">
+  <div class="container">
+    <div id="lectures-container">
+      <div class="loading"><div class="spinner"></div> Loading lectures...</div>
     </div>
   </div>
 </div>
@@ -139,6 +149,7 @@
   <div class="container">
     <div class="slides-container" id="slides-container">
       <div class="slides-icon">📊</div>
+      <div id="slide-preview" style="display:none"></div>
       <h3>PowerPoint Slide Deck</h3>
       <p>Download the editable slide deck for this module. Open in PowerPoint, Keynote, or Google Slides.</p>
       <div class="slides-info">
@@ -179,7 +190,8 @@
 
 <footer>
   <div class="container">
-    <p>Built with <strong>Claude Code</strong> + <strong>NotebookLM</strong> — Blockchain for Beginners</p>
+    <p id="footer-credit">Built with <strong>Claude Code</strong> + <strong>NotebookLM</strong> — Blockchain for Beginners</p>
+    <div id="license-notice"></div>
   </div>
 </footer>
 
@@ -187,6 +199,7 @@
 <script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.8.5/d3.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/marked/9.1.6/marked.min.js"></script>
 <script src="js/course.js"></script>
+<script src="js/courses.js"></script>
 <script>
 (async function() {
   if (location.protocol === 'file:') {
@@ -198,24 +211,42 @@
 
   const params = new URLSearchParams(location.search);
   const id = parseInt(params.get('id')) || 1;
+  let course;
+  try { ({ course } = await loadCourse(params.get('course'))); }
+  catch (e) { document.body.innerHTML = '<p style="padding:40px;color:var(--text2)">Course not found. <a href="index.html" style="color:var(--accent)">Back to all courses</a></p>'; return; }
+  MODULES = course.modules;
+  const legacy = course.legacy;
   const module = MODULES.find(m => m.id === id);
   if (!module) { document.body.innerHTML = '<p style="padding:40px;color:var(--text2)">Module not found.</p>'; return; }
 
   const base = module.dir + '/content/';
+  const mediaUrl = file => contentUrl(course, module, file, true);
+
+  // Course branding / licence (the original course keeps its look unchanged)
+  const courseHome = courseUrl(course.slug);
+  document.getElementById('nav-back').href = courseHome;
+  document.getElementById('breadcrumb-course').href = courseHome;
+  document.getElementById('breadcrumb-course').textContent = course.title;
+  if (!legacy) {
+    document.getElementById('nav-brand').textContent = course.title;
+        document.getElementById('footer-credit').innerHTML = `<strong>${escapeHtml(course.title)}</strong> — open learning materials`;
+    document.getElementById('license-notice').innerHTML = licenseNoticeHtml(course);
+    if ((module.lectures || []).length) document.getElementById('lectures-tab').style.display = '';
+  }
 
   // Record study activity, last visited, check prereqs
   recordActivity();
   saveProgress('last_visited', id);
   checkPrerequisites(id);
 
-  // Show Challenge tab for Stellar modules (ids 8-15)
-  if (id >= 8) {
+  // Show Challenge tab for Stellar modules (ids 8-15) of the original course
+  if (legacy && id >= 8) {
     const challengeTab = document.getElementById('challenge-tab');
     if (challengeTab) challengeTab.style.display = '';
   }
 
   // Set titles
-  document.title = `Module ${id}: ${module.title} — Blockchain Academy`;
+  document.title = `Module ${id}: ${module.title} — ${course.title}`;
   document.getElementById('breadcrumb-title').textContent = module.title;
   document.getElementById('module-title').textContent = `${module.icon} Module ${id}: ${module.title}`;
   document.getElementById('module-subtitle').textContent = module.subtitle;
@@ -225,12 +256,12 @@
   const next = MODULES.find(m => m.id === id + 1);
   const nav = document.getElementById('module-nav');
   nav.innerHTML = `
-    ${prev ? `<a href="module.html?id=${prev.id}" class="module-nav-btn">
+    ${prev ? `<a href="${moduleUrl(course, prev.id)}" class="module-nav-btn">
       <span>←</span>
       <div><div class="nav-sub">Previous</div><div class="nav-title">${prev.icon} ${prev.title}</div></div>
     </a>` : '<div></div>'}
-    <a href="index.html" class="module-nav-btn" style="font-size:0.85rem">📋 All Modules</a>
-    ${next ? `<a href="module.html?id=${next.id}" class="module-nav-btn">
+    <a href="${courseHome}" class="module-nav-btn" style="font-size:0.85rem">📋 All Modules</a>
+    ${next ? `<a href="${moduleUrl(course, next.id)}" class="module-nav-btn">
       <div style="text-align:right"><div class="nav-sub">Next</div><div class="nav-title">${next.icon} ${next.title}</div></div>
       <span>→</span>
     </a>` : '<div></div>'}`;
@@ -247,9 +278,10 @@
       load: () => renderMarkdown(base + 'lesson.md', document.getElementById('lesson-content'))
     },
     video: {
-      load: () => {
+      load: async () => {
         const c = document.getElementById('video-container');
-        const path = base + 'explainer-video.mp4';
+        const path = mediaUrl('explainer-video.mp4');
+        if (!legacy && !(await fileExists(path))) { c.innerHTML = '<p style="padding:32px;color:var(--text3)">The explainer video for this module is not available yet.</p>'; return; }
         c.innerHTML = `
           <video controls preload="metadata">
             <source src="${path}" type="video/mp4">
@@ -257,35 +289,36 @@
           </video>
           <div class="media-info">
             <h3>${module.icon} ${module.title} — Video Explainer</h3>
-            <p>AI-generated explainer video. Use fullscreen for best experience.</p>
+            <p>${legacy ? 'AI-generated explainer video.' : 'Explainer video produced for this course (not MIT footage).'} Use fullscreen for best experience.</p>
           </div>`;
       }
     },
     audio: {
-      load: () => {
+      load: async () => {
         const c = document.getElementById('audio-container');
-        const path = base + 'audio-overview.mp3';
+        const path = mediaUrl('audio-overview.mp3');
+        if (!legacy && !(await fileExists(path))) { c.innerHTML = '<p style="padding:32px;color:var(--text3)">The audio overview for this module is not available yet.</p>'; return; }
         c.innerHTML = `
           <div style="padding:32px">
             <div style="display:flex;align-items:center;gap:16px;margin-bottom:24px">
               <div style="width:60px;height:60px;background:linear-gradient(135deg,var(--accent),var(--cyan));border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:1.8rem;flex-shrink:0">🎙️</div>
               <div>
                 <div style="font-weight:700;font-size:1rem">${module.title}</div>
-                <div style="color:var(--text2);font-size:0.875rem">Audio Overview — NotebookLM Podcast</div>
+                <div style="color:var(--text2);font-size:0.875rem">${legacy ? 'Audio Overview — NotebookLM Podcast' : 'Audio Overview — two-host podcast'}</div>
               </div>
             </div>
             <audio controls style="width:100%">
               <source src="${path}" type="audio/mpeg">
               Your browser does not support audio.
             </audio>
-            <p style="margin-top:16px;font-size:0.8rem;color:var(--text3)">Generated by NotebookLM's Audio Overview feature — two AI hosts discuss the key concepts.</p>
+            <p style="margin-top:16px;font-size:0.8rem;color:var(--text3)">${legacy ? "Generated by NotebookLM's Audio Overview feature — two AI hosts discuss the key concepts." : 'AI-voiced discussion of the module, scripted from the MIT lecture material.'}</p>
           </div>`;
       }
     },
     infographic: {
       load: () => {
         const c = document.getElementById('infographic-container');
-        const path = base + 'infographic.png';
+        const path = mediaUrl('infographic.png');
         const wrap = c.querySelector('.infographic-img-wrap');
         wrap.innerHTML = `<img src="${path}" alt="Infographic for ${module.title}" onerror="this.parentElement.innerHTML='<p style=color:var(--text3);padding:40px>Infographic not available</p>'">`;
         document.getElementById('infographic-download').href = path;
@@ -333,8 +366,23 @@
     },
     slides: {
       load: async () => {
-        const path = base + 'slides.pptx';
+        const path = mediaUrl('slides.pptx');
+        // In-browser preview of the slide outline (MIT courses ship slides-outline.md)
+        try {
+          const r = await fetch(base + 'slides-outline.md');
+          if (r.ok) {
+            const prev = document.getElementById('slide-preview');
+            prev.style.display = 'block';
+            document.getElementById('slides-container').style.maxWidth = '820px';
+            initSlidePreview(prev, parseSlideOutline(await r.text()));
+          }
+        } catch (e) {}
         const exists = await fileExists(path);
+        if (!legacy) {
+          const info = document.querySelectorAll('.slides-info-item')[2];
+          if (info) info.innerHTML = '<strong>Built from</strong>MIT slides + commentary';
+          document.getElementById('slides-unavailable').textContent = 'The compiled .pptx is not available yet — the outline above has the same content.';
+        }
         if (exists) {
           document.getElementById('slides-download').href = path;
           document.getElementById('slides-download').download = `module-${id}-slides.pptx`;
@@ -345,6 +393,9 @@
           document.getElementById('slides-unavailable').style.display = 'block';
         }
       }
+    },
+    lectures: {
+      load: () => initLectures(document.getElementById('lectures-container'), course, module)
     },
     notes: {
       load: () => initNotes(document.getElementById('notes-panel-content'), id)

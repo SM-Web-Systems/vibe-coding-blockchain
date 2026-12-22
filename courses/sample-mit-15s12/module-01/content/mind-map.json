@@ -1,0 +1,182 @@
+{
+  "id": "root",
+  "label": "Money & Ledgers",
+  "name": "Money & Ledgers",
+  "children": [
+    {
+      "id": "riddle",
+      "label": "The riddle",
+      "name": "The riddle",
+      "children": [
+        {
+          "id": "middlemen",
+          "label": "Online, but with middlemen",
+          "name": "Online, but with middlemen"
+        },
+        {
+          "id": "failed",
+          "label": "Failed digital cash",
+          "name": "Failed digital cash",
+          "children": [
+            {
+              "id": "failed-1",
+              "label": "DigiCash",
+              "name": "DigiCash"
+            },
+            {
+              "id": "failed-2",
+              "label": "Hashcash",
+              "name": "Hashcash"
+            },
+            {
+              "id": "failed-3",
+              "label": "Bit Gold",
+              "name": "Bit Gold"
+            }
+          ]
+        },
+        {
+          "id": "satoshi",
+          "label": "Satoshi, 2008",
+          "name": "Satoshi, 2008"
+        }
+      ]
+    },
+    {
+      "id": "blockchain",
+      "label": "Blockchain",
+      "name": "Blockchain",
+      "children": [
+        {
+          "id": "log",
+          "label": "Append-only log",
+          "name": "Append-only log"
+        },
+        {
+          "id": "crypto",
+          "label": "Cryptography",
+          "name": "Cryptography",
+          "children": [
+            {
+              "id": "crypto-1",
+              "label": "Hash functions",
+              "name": "Hash functions"
+            },
+            {
+              "id": "crypto-2",
+              "label": "Digital signatures",
+              "name": "Digital signatures"
+            }
+          ]
+        },
+        {
+          "id": "consensus",
+          "label": "Consensus",
+          "name": "Consensus",
+          "children": [
+            {
+              "id": "byzantine",
+              "label": "Byzantine Generals",
+              "name": "Byzantine Generals"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "money",
+      "label": "Money and finance",
+      "name": "Money and finance",
+      "children": [
+        {
+          "id": "roles",
+          "label": "Roles of money",
+          "name": "Roles of money",
+          "children": [
+            {
+              "id": "roles-1",
+              "label": "Medium of exchange",
+              "name": "Medium of exchange"
+            },
+            {
+              "id": "roles-2",
+              "label": "Store of value",
+              "name": "Store of value"
+            },
+            {
+              "id": "roles-3",
+              "label": "Unit of account",
+              "name": "Unit of account"
+            }
+          ]
+        },
+        {
+          "id": "finance",
+          "label": "Finance",
+          "name": "Finance",
+          "children": [
+            {
+              "id": "finance-1",
+              "label": "Moves, allocates, prices",
+              "name": "Moves, allocates, prices"
+            },
+            {
+              "id": "finance-2",
+              "label": "Money and risk",
+              "name": "Money and risk"
+            },
+            {
+              "id": "finance-3",
+              "label": "Economic rents",
+              "name": "Economic rents"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "hurdles",
+      "label": "Hurdles",
+      "name": "Hurdles",
+      "children": [
+        {
+          "id": "scalability",
+          "label": "Scalability",
+          "name": "Scalability"
+        },
+        {
+          "id": "privacy",
+          "label": "Privacy",
+          "name": "Privacy"
+        },
+        {
+          "id": "governance",
+          "label": "Governance",
+          "name": "Governance"
+        }
+      ]
+    },
+    {
+      "id": "policy",
+      "label": "Policy and design",
+      "name": "Policy and design",
+      "children": [
+        {
+          "id": "permission",
+          "label": "Permissioned vs permissionless",
+          "name": "Permissioned vs permissionless"
+        },
+        {
+          "id": "duck",
+          "label": "Duck test",
+          "name": "Duck test"
+        },
+        {
+          "id": "lessig",
+          "label": "Lessig's four forces",
+          "name": "Lessig's four forces"
+        }
+      ]
+    }
+  ]
+}

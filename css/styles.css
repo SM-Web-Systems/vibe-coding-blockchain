@@ -631,3 +631,73 @@ footer strong { color: var(--text2); }
   .quiz-card { padding: 20px; }
   .module-nav { flex-direction: column; gap: 12px; }
 }
+
+/* ===== MULTI-COURSE / MIT COURSES ===== */
+.course-progress { height: 6px; border-radius: 99px; background: var(--bg3); overflow: hidden; margin-bottom: 6px; }
+.course-progress-fill { height: 100%; background: linear-gradient(90deg, var(--accent), var(--cyan)); }
+.course-progress-text { font-size: 0.78rem; color: var(--text3); margin-bottom: 12px; }
+
+/* Callouts (GitHub alert syntax: > [!NOTE]) */
+.prose blockquote.callout { border-left-width: 4px; padding: 12px 16px; border-radius: 0 8px 8px 0; background: var(--bg3); color: var(--text); }
+.prose blockquote.callout p:last-child { margin-bottom: 0; }
+.callout-title { font-weight: 800; font-size: 0.8rem; letter-spacing: 0.06em; text-transform: uppercase; margin-bottom: 6px; }
+.callout-note { border-left-color: var(--accent); } .callout-note .callout-title { color: var(--accent); }
+.callout-tip { border-left-color: var(--green); } .callout-tip .callout-title { color: var(--green); }
+.callout-important { border-left-color: var(--accent2); } .callout-important .callout-title { color: var(--accent2); }
+.callout-warning { border-left-color: var(--yellow); } .callout-warning .callout-title { color: var(--yellow); }
+.callout-caution { border-left-color: var(--red); } .callout-caution .callout-title { color: var(--red); }
+
+/* Math + diagrams */
+.lms-math.display { display: block; text-align: center; margin: 14px 0; overflow-x: auto; }
+.prose .katex { font-size: 1.05em; color: var(--text); }
+.prose .mermaid { background: var(--bg3); border: 1px solid var(--border); border-radius: 8px; padding: 16px; margin: 16px 0; text-align: center; overflow-x: auto; white-space: pre; }
+.prose .mermaid[data-processed] { white-space: normal; }
+.prose .mermaid.mermaid-failed { text-align: left; color: var(--text3); font-family: monospace; font-size: 0.8rem; }
+.prose details { background: var(--bg3); border: 1px solid var(--border); border-radius: 8px; padding: 12px 16px; margin: 16px 0; }
+.prose details summary { cursor: pointer; font-weight: 600; color: var(--accent); }
+
+/* YouTube players */
+.yt-embed { position: relative; aspect-ratio: 16 / 9; max-width: 720px; margin: 16px 0 28px; background: #000; border-radius: 10px; }
+.yt-embed iframe, .yt-facade { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; border-radius: 10px; }
+.yt-facade { background-size: cover; background-position: center; cursor: pointer; display: flex; align-items: center; justify-content: center; }
+.yt-play { width: 68px; height: 48px; border-radius: 12px; background: rgba(220,38,38,0.92); color: #fff; font-size: 1.4rem; display: flex; align-items: center; justify-content: center; }
+.yt-facade:hover .yt-play, .yt-facade:focus-visible .yt-play { background: #dc2626; transform: scale(1.06); }
+.yt-link { position: absolute; left: 0; top: 100%; margin-top: 6px; font-size: 0.8rem; color: var(--text3); text-decoration: none; }
+.yt-link:hover { color: var(--accent); }
+
+/* MIT lectures tab */
+.lectures { display: grid; gap: 24px; max-width: 800px; margin-bottom: 24px; }
+.lecture-card { background: var(--bg2); border: 1px solid var(--border); border-radius: var(--radius); padding: 24px; }
+.lecture-card h3 { font-size: 1.05rem; margin-bottom: 4px; }
+.lecture-card .yt-embed { margin-bottom: 36px; }
+.lecture-links { font-size: 0.85rem; } .lecture-links a { color: var(--accent); }
+.lecture-novideo { color: var(--text3); font-size: 0.9rem; margin: 12px 0; }
+
+/* Quiz: explanations and short answers */
+.quiz-type { font-size: 0.75rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--cyan); margin-bottom: 10px; }
+.quiz-explain { margin-top: 16px; padding: 12px 16px; border-radius: 8px; background: var(--bg3); border-left: 3px solid var(--accent); font-size: 0.9rem; line-height: 1.55; color: var(--text2); }
+.quiz-short-input { width: 100%; background: var(--bg3); color: var(--text); border: 1px solid var(--border); border-radius: 8px; padding: 12px; font: inherit; resize: vertical; }
+.quiz-model { margin-top: 16px; padding: 16px; background: var(--bg3); border-radius: 8px; border-left: 3px solid var(--green); font-size: 0.9rem; line-height: 1.55; }
+.quiz-model-title { font-size: 0.75rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--green); margin-bottom: 4px; }
+.quiz-selfgrade { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-top: 16px; }
+.quiz-selfgrade span { color: var(--text2); margin-right: 4px; }
+.quiz-selfgrade .btn { font-size: 0.85rem; padding: 6px 14px; }
+.quiz-selfgrade .btn.picked { border-color: var(--accent); background: rgba(99,102,241,0.2); }
+
+/* Slide outline previewer */
+.slide-frame { max-width: 760px; margin: 0 auto 16px; aspect-ratio: 16 / 9; background: linear-gradient(135deg, var(--bg3), var(--bg4)); border: 1px solid var(--border); border-radius: 12px; padding: 32px 40px; position: relative; text-align: left; display: flex; }
+.slide-inner { margin: auto 0; width: 100%; }
+.slide-frame h3 { font-size: 1.5rem; margin-bottom: 14px; color: var(--text); }
+.slide-body ul { margin: 0 0 0 22px; } .slide-body li { margin-bottom: 8px; color: var(--text); }
+.slide-body p, .slide-body blockquote { color: var(--text2); } .slide-body blockquote { border-left: 3px solid var(--accent); padding-left: 16px; font-size: 1.15rem; }
+.slide-body table { border-collapse: collapse; font-size: 0.85rem; } .slide-body th, .slide-body td { border: 1px solid var(--border); padding: 4px 10px; }
+.slide-title h3 { font-size: 2rem; } .slide-sub { font-size: 1.1rem; color: var(--text2); }
+.slide-source { position: absolute; left: 40px; bottom: 12px; font-size: 0.72rem; color: var(--text3); }
+.slide-controls { display: flex; gap: 12px; align-items: center; justify-content: center; margin-bottom: 12px; flex-wrap: wrap; color: var(--text2); }
+.slide-notes { max-width: 760px; margin: 0 auto 24px; padding: 12px 16px; background: var(--bg3); border-radius: 8px; font-size: 0.9rem; color: var(--text2); text-align: left; }
+#slide-preview { margin-bottom: 28px; }
+
+/* Licence notice */
+.license-notice { max-width: 760px; margin: 12px auto 0; font-size: 0.78rem; color: var(--text3); line-height: 1.55; }
+.license-notice a { color: var(--text2); }
+@media (max-width: 640px) { .slide-frame { padding: 16px 20px; } .slide-frame h3 { font-size: 1.1rem; } .prose { padding: 20px; } }
