@@ -1,7 +1,8 @@
 // ===== PWA SERVICE WORKER =====
 // Cache-first strategy for lesson content and static shell
 
-const CACHE_NAME = 'blockchain-academy-v1';
+// v2: the app shell changed (multi-course); a new name makes old clients drop the stale cache-first copies.
+const CACHE_NAME = 'blockchain-academy-v2';
 
 // Static shell files to cache on install
 const SHELL_ASSETS = [
@@ -10,6 +11,8 @@ const SHELL_ASSETS = [
   '/module.html',
   '/css/styles.css',
   '/js/course.js',
+  '/js/courses.js',
+  '/courses.json',
   '/manifest.json'
 ];
 
@@ -65,6 +68,19 @@ self.addEventListener('fetch', event => {
     );
     return;
   }
+
+  // Course registry / manifests: network-first so new courses and modules show up
+  if (/\/(courses\.json|course\.json)$/.test(url.pathname)) {
+    event.respondWith(
+      fetch(event.request)
+        .then(resp => { const clone = resp.clone(); caches.open(CACHE_NAME).then(c => c.put(event.request, clone)); return resp; })
+        .catch(() => caches.match(event.request))
+    );
+    return;
+  }
+
+  // Large media is streamed, never cached (partial/range responses cannot be cached anyway)
+  if (/\.(mp4|mp3|pptx|webm|m4a)$/i.test(url.pathname) || event.request.headers.has('range')) return;
 
   // For everything else: cache-first
   event.respondWith(

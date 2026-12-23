@@ -1,0 +1,26 @@
+{
+  "default": "blockchain-academy",
+  "courses": [
+    {
+      "slug": "blockchain-academy",
+      "title": "Blockchain Academy",
+      "subtitle": "Blockchain fundamentals plus hands-on Stellar / Vibecode development",
+      "icon": "🔗",
+      "legacy": true,
+      "module_count": 15,
+      "hours": 13
+    },
+    {
+      "slug": "sample-mit-15s12",
+      "title": "Blockchain and Money (sample module)",
+      "subtitle": "One finished sample module used to test the MIT course format. Not listed in the course picker.",
+      "icon": "🪙",
+      "number": "15.S12",
+      "module_count": 1,
+      "hours": 2,
+      "license": "CC BY-NC-SA 4.0",
+      "path": "courses/sample-mit-15s12/course.json",
+      "unlisted": true
+    }
+  ]
+}

@@ -1,0 +1,40 @@
+{
+  "schema_version": 1,
+  "slug": "sample-mit-15s12",
+  "title": "Blockchain and Money (sample module)",
+  "ocw": {
+    "number": "15.S12",
+    "term": "Fall 2018",
+    "url": "https://ocw.mit.edu/courses/15-s12-blockchain-and-money-fall-2018/",
+    "instructors": [
+      "Prof. Gary Gensler"
+    ]
+  },
+  "license": "CC BY-NC-SA 4.0",
+  "license_url": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+  "media_base_url": null,
+  "modules": [
+    {
+      "id": 1,
+      "dir": "courses/sample-mit-15s12/module-01",
+      "title": "Money & Ledgers",
+      "subtitle": "Why blockchain might change finance",
+      "icon": "🪙",
+      "color": "#6366f1",
+      "description": "Meet the riddle of moving value online, what a blockchain is, and why finance is watching.",
+      "duration": "90 min",
+      "lectures": [
+        {
+          "id": "session-1-introduction",
+          "title": "Session 1: Introduction",
+          "youtube_id": "EH6vE97qIP4",
+          "youtube_url": "https://www.youtube.com/watch?v=EH6vE97qIP4",
+          "ocw_url": "https://ocw.mit.edu/courses/15-s12-blockchain-and-money-fall-2018/resources/session-1-introduction/"
+        }
+      ],
+      "youtube_ids": [
+        "EH6vE97qIP4"
+      ]
+    }
+  ]
+}

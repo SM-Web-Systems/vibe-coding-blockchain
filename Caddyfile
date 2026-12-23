@@ -36,13 +36,13 @@
   # Cache static assets
   @static {
     path *.css *.js *.png *.jpg *.mp3 *.mp4 *.woff2 *.json
-    not path /manifest.json /sw.js
+    not path /manifest.json /sw.js /courses.json */course.json
   }
   header @static Cache-Control "public, max-age=31536000, immutable"
 
   # Never cache HTML or service worker
   @nocache {
-    path *.html /sw.js /manifest.json
+    path *.html /sw.js /manifest.json /courses.json */course.json
   }
   header @nocache Cache-Control "no-cache, must-revalidate"
 

@@ -42,12 +42,12 @@
 
 <nav>
   <div class="container nav-inner">
-    <div class="nav-logo">
+    <a href="index.html" class="nav-logo" style="text-decoration:none">
       <div class="logo-icon">🔗</div>
       Blockchain Academy
-    </div>
+    </a>
     <div class="nav-links">
-      <a href="#modules">Modules</a>
+      <a href="#modules" id="nav-modules">Modules</a>
       <a href="#assets">Assets</a>
       <a href="#about">About</a>
       <span class="streak-badge" id="streak-badge" style="display:none">🔥 <span id="streak-count">0</span> day streak</span>
@@ -57,14 +57,14 @@
 
 <section class="hero">
   <div class="container">
-    <div class="hero-badge">✦ Comprehensive Beginner Course</div>
-    <h1>Blockchain for Beginners</h1>
-    <p>A complete, multi-media course covering blockchain from first principles to the future. Created with Claude Code & NotebookLM.</p>
-    <div class="hero-stats">
-      <div class="stat"><div class="stat-num">15</div><div class="stat-label">Modules</div></div>
-      <div class="stat"><div class="stat-num">15+</div><div class="stat-label">Hours of Content</div></div>
-      <div class="stat"><div class="stat-num">70+</div><div class="stat-label">Flashcards/Module</div></div>
-      <div class="stat"><div class="stat-num">9</div><div class="stat-label">Asset Types</div></div>
+    <div class="hero-badge" id="hero-badge">✦ Comprehensive Beginner Course</div>
+    <h1 id="hero-title">Blockchain for Beginners</h1>
+    <p id="hero-text">A complete, multi-media course covering blockchain from first principles to the future. Created with Claude Code & NotebookLM.</p>
+    <div class="hero-stats" id="hero-stats">
+      <div class="stat"><div class="stat-num" id="stat-modules">15</div><div class="stat-label">Modules</div></div>
+      <div class="stat"><div class="stat-num" id="stat-hours">15+</div><div class="stat-label">Hours of Content</div></div>
+      <div class="stat"><div class="stat-num" id="stat-cards">70+</div><div class="stat-label">Flashcards/Module</div></div>
+      <div class="stat"><div class="stat-num" id="stat-assets">9</div><div class="stat-label">Asset Types</div></div>
     </div>
     <div id="resume-card-wrap"></div>
     <div style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap">
@@ -74,10 +74,18 @@
   </div>
 </section>
 
+<section class="section" id="courses" style="display:none">
+  <div class="container">
+    <div class="section-title">Courses</div>
+    <div class="section-sub">Choose a course — your progress is saved separately for each one</div>
+    <div class="modules-grid" id="courses-grid"></div>
+  </div>
+</section>
+
 <section class="section" id="modules">
   <div class="container">
-    <div class="section-title">Course Modules</div>
-    <div class="section-sub">15 modules — blockchain fundamentals plus hands-on Stellar/Vibecode development</div>
+    <div class="section-title" id="modules-title">Course Modules</div>
+    <div class="section-sub" id="modules-sub">15 modules — blockchain fundamentals plus hands-on Stellar/Vibecode development</div>
     <div class="modules-grid" id="modules-grid"></div>
   </div>
 </section>
@@ -85,7 +93,7 @@
 <section class="section" id="assets" style="background:var(--bg2);border-top:1px solid var(--border);border-bottom:1px solid var(--border)">
   <div class="container">
     <div class="section-title">Learning Assets</div>
-    <div class="section-sub">Each module includes all of these formats — choose how you learn best</div>
+    <div class="section-sub" id="assets-sub">Each module includes all of these formats — choose how you learn best</div>
     <div class="asset-grid">
       <div class="asset-card"><div class="icon">📖</div><div class="name">Lesson Text</div><div class="count">15 comprehensive lessons</div></div>
       <div class="asset-card"><div class="icon">🎙️</div><div class="name">Audio Overview</div><div class="count">15 podcast-style MP3s</div></div>
@@ -141,13 +149,16 @@
 
 <footer>
   <div class="container">
-    <p>Built with <strong>Claude Code</strong> + <strong>NotebookLM</strong> — Blockchain for Beginners Complete Course</p>
+    <p id="footer-credit">Built with <strong>Claude Code</strong> + <strong>NotebookLM</strong> — Blockchain for Beginners Complete Course</p>
+    <div id="license-notice"></div>
     <p style="margin-top:8px">Run locally with: <code style="background:var(--bg3);padding:2px 8px;border-radius:4px;font-size:0.85rem">python3 -m http.server 8080</code></p>
   </div>
 </footer>
 
 <script src="js/course.js"></script>
+<script src="js/courses.js"></script>
 <script>
+(async function () {
   // Warn if opened as file:// (fetch won't work)
   if (location.protocol === 'file:') {
     const banner = document.createElement('div');
@@ -156,12 +167,107 @@
     document.body.prepend(banner);
   }
 
-  // Streak badge
+  // Streak badge (global across courses)
   const streak = getStreak();
   if (streak > 0) {
     document.getElementById('streak-badge').style.display = '';
     document.getElementById('streak-count').textContent = streak;
   }
+
+  const params = new URLSearchParams(location.search);
+  const registry = await loadRegistry();
+  const listed = (registry.courses || []).filter(c => !c.unlisted);
+
+  // ----- course picker: shown when no ?course= is given and several courses are listed -----
+  if (!params.get('course') && listed.length > 1) {
+    document.title = 'Courses — Blockchain Academy';
+    document.getElementById('hero-badge').textContent = '✦ Open learning library';
+    document.getElementById('hero-title').textContent = 'Choose a course';
+    document.getElementById('hero-text').textContent = 'Self-paced courses with lessons, quizzes, flashcards, mind maps and more. Progress is saved separately for each course.';
+    document.getElementById('hero-stats').style.display = 'none';
+    ['modules', 'assets', 'about'].forEach(id => document.getElementById(id).style.display = 'none');
+    document.querySelector('.hero .btn-primary').style.display = 'none';
+    document.querySelector('.hero .btn-secondary').href = '#courses';
+    document.querySelector('.hero .btn-secondary').textContent = 'Browse courses';
+    document.getElementById('nav-modules').textContent = 'Courses';
+    document.getElementById('nav-modules').href = '#courses';
+    document.querySelectorAll('.nav-links a[href="#assets"], .nav-links a[href="#about"]').forEach(a => a.style.display = 'none');
+    document.getElementById('courses').style.display = '';
+    const grid = document.getElementById('courses-grid');
+    listed.forEach(c => {
+      const total = c.module_count || (c.legacy ? MODULES.length : 0);
+      let done = 0;
+      for (let n = 1; n <= total; n++) {
+        try { const q = JSON.parse(localStorage.getItem(storageKey('quiz_' + n, c.slug))); if (q && q.completed) done++; } catch (e) {}
+      }
+      const pct = total ? Math.round(done / total * 100) : 0;
+      const a = document.createElement('a');
+      a.className = 'module-card';
+      a.href = courseUrl(c.slug);
+      a.innerHTML = `
+        <div class="module-num">${c.legacy ? 'Course' : escapeHtml(c.number || 'Course')}</div>
+        <div class="module-meta">
+          <span class="module-icon">${escapeHtml(c.icon || '📘')}</span>
+          ${total ? `<span class="duration-badge">${total} module${total === 1 ? '' : 's'}${c.hours ? ' · ~' + c.hours + ' h' : ''}</span>` : ''}
+        </div>
+        <h3>${escapeHtml(c.title)}</h3>
+        <p>${escapeHtml(c.subtitle || c.description || '')}</p>
+        ${total ? `<div class="course-progress"><div class="course-progress-fill" style="width:${pct}%"></div></div>
+        <div class="course-progress-text">${done} of ${total} module quizzes completed</div>` : ''}
+        ${c.license ? `<div class="module-assets"><span class="asset-tag has">${escapeHtml(c.license)}</span></div>` : ''}`;
+      grid.appendChild(a);
+    });
+    return;
+  }
+
+  // ----- one course -----
+  let course;
+  try { ({ course } = await loadCourse(params.get('course'))); }
+  catch (e) {
+    document.title = 'Course not found';
+    document.getElementById('hero-badge').style.display = 'none';
+    document.getElementById('hero-title').textContent = 'Course not found';
+    document.getElementById('hero-text').innerHTML = `There is no course called “${escapeHtml(params.get('course'))}” here. Check the link, or <a href="index.html" style="color:var(--accent)">see all courses</a>.`;
+    document.getElementById('nav-modules').parentElement.querySelectorAll('a').forEach(a => a.style.display = 'none');
+    document.querySelector('.hero .btn-secondary').style.display = 'none';
+    document.getElementById('hero-stats').style.display = 'none';
+    ['modules', 'assets', 'about'].forEach(id => document.getElementById(id).style.display = 'none');
+    document.querySelector('.hero .btn-primary').style.display = 'none';
+    return;
+  }
+  MODULES = course.modules;
+  const first = MODULES[0];
+
+  if (!course.legacy) {
+    document.title = `${course.title} — Blockchain Academy`;
+    const o = course.ocw || {};
+    const owned = isOwned(course);
+    const mins = MODULES.reduce((t, m) => t + (parseInt(m.duration) || 0), 0);
+    document.getElementById('hero-badge').textContent = owned ? `✦ ${course.label || course.content_license.owner || ''}` : `✦ MIT OpenCourseWare ${o.number || ''}${o.term ? ' · ' + o.term : ''}`;
+    document.getElementById('hero-title').textContent = course.title;
+    document.getElementById('hero-text').textContent = owned ? (course.subtitle || 'Lessons, quizzes, flashcards and study guides.') : `${(o.instructors || []).length ? 'Original lectures by ' + o.instructors.join(', ') + '. ' : ''}Guided lessons, quizzes, flashcards, mind maps and study notes built on the MIT lectures and materials.`;
+    document.getElementById('stat-modules').textContent = MODULES.length;
+    document.getElementById('stat-hours').textContent = '~' + Math.max(1, Math.round(mins / 60));
+    document.getElementById('stat-cards').textContent = '15–20';
+    document.getElementById('stat-assets').textContent = '10';
+    document.getElementById('modules-sub').textContent = `${MODULES.length} modules`;
+    document.getElementById('assets-sub').textContent = 'Each module includes these formats — choose how you learn best';
+    const counts = [`${MODULES.length} lessons with MIT videos`, `${MODULES.length} podcast-style MP3s`, `${MODULES.length} explainer videos`, `${MODULES.length} infographics`,
+      `${MODULES.length} slide decks`, `${MODULES.length} study guides`, '10 questions/module', '15–20 cards/module', `${MODULES.length} interactive maps`];
+    document.querySelectorAll('.asset-card .count').forEach((el, i) => { if (counts[i]) el.textContent = counts[i]; });
+    document.getElementById('footer-credit').innerHTML = `<strong>${escapeHtml(course.title)}</strong>${owned ? '' : ' — open learning materials'}`;
+    document.getElementById('license-notice').innerHTML = licenseNoticeHtml(course);
+    if (owned) {
+      // These describe the MIT asset pack; an owned course has its own mix of files per module.
+      ['stat-cards', 'stat-assets'].forEach(id => document.getElementById(id).parentElement.style.display = 'none');
+      ['assets', 'about'].forEach(id => {
+        document.getElementById(id).style.display = 'none';
+        document.querySelector(`.nav-links a[href="#${id}"]`).style.display = 'none';
+      });
+    }
+    document.querySelector('.hero .btn-secondary').insertAdjacentHTML('afterend', ' <a href="index.html" class="btn btn-secondary">All courses</a>');
+  }
+  document.getElementById('start-btn').href = moduleUrl(course, first.id);
 
   // Resume card — show last visited module
   const lastVisited = loadProgress('last_visited', null);
@@ -169,10 +275,10 @@
     const lm = MODULES.find(m => m.id === lastVisited);
     if (lm) {
       document.getElementById('resume-card-wrap').innerHTML = `
-        <a href="module.html?id=${lm.id}" class="resume-card-link">
+        <a href="${moduleUrl(course, lm.id)}" class="resume-card-link">
           <div class="resume-card-label">↩ Resume where you left off</div>
-          <div class="resume-card-title">${lm.icon} Module ${lm.id}: ${lm.title}</div>
-          <div class="resume-card-sub">${lm.duration} · ${lm.subtitle}</div>
+          <div class="resume-card-title">${escapeHtml(lm.icon)} Module ${lm.id}: ${escapeHtml(lm.title)}</div>
+          <div class="resume-card-sub">${escapeHtml(lm.duration)} · ${escapeHtml(lm.subtitle)}</div>
         </a>`;
       document.getElementById('start-btn').textContent = 'Start from Module 1 →';
     }
@@ -180,25 +286,33 @@
 
   const grid = document.getElementById('modules-grid');
   MODULES.forEach(m => {
+    const hasLectures = (m.lectures || []).length > 0;
     grid.innerHTML += `
-      <a href="module.html?id=${m.id}" class="module-card">
+      <a href="${moduleUrl(course, m.id)}" class="module-card">
         <div class="module-num">Module ${m.id}${m.badge ? ` <span class="new-badge">${m.badge}</span>` : ''}</div>
         <div class="module-meta">
           <span class="module-icon">${m.icon}</span>
           <span class="duration-badge">⏱ ${m.duration}</span>
         </div>
-        <h3>${m.title}</h3>
-        <p>${m.description}</p>
+        <h3>${escapeHtml(m.title)}</h3>
+        <p>${escapeHtml(m.description)}</p>
         <div class="module-assets">
+          ${!course.legacy && isOwned(course) ? `
+          <span class="asset-tag has">📖 Lesson</span>
+          <span class="asset-tag has">📚 Study Guide</span>
+          <span class="asset-tag has">✅ Quiz</span>
+          <span class="asset-tag has">🃏 Cards</span>` : `
+          ${hasLectures ? '<span class="asset-tag has">🎓 MIT Lectures</span>' : ''}
           <span class="asset-tag has">🎙️ Audio</span>
           <span class="asset-tag has">🎬 Video</span>
           <span class="asset-tag has">🖼️ Visual</span>
           <span class="asset-tag has">✅ Quiz</span>
           <span class="asset-tag has">🃏 Cards</span>
-          <span class="asset-tag has">🗺️ Map</span>
+          <span class="asset-tag has">🗺️ Map</span>`}
         </div>
       </a>`;
   });
+})();
 </script>
 </body>
 </html>

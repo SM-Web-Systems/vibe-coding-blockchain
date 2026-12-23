@@ -1,5 +1,5 @@
 // ===== COURSE DATA =====
-const MODULES = [
+let MODULES = [
   {
     id: 1, dir: 'module-1-intro',
     title: 'Introduction to Blockchain',
@@ -156,11 +156,20 @@ function showToast(msg, duration = 3000) {
   setTimeout(() => t.classList.remove('show'), duration);
 }
 
+// Progress keys are namespaced per course. The original course keeps the
+// historical un-prefixed keys (bc_quiz_1 …) so existing learners keep their
+// progress; every other course uses bc_<slug>:<key>. The streak is global.
+let CURRENT_COURSE = null;
+function setCurrentCourse(slug) { CURRENT_COURSE = slug; }
+function storageKey(key, slug = CURRENT_COURSE) {
+  const global = key.startsWith('streak_');
+  return 'bc_' + (slug && slug !== 'blockchain-academy' && !global ? slug + ':' : '') + key;
+}
 function saveProgress(key, val) {
-  try { localStorage.setItem('bc_' + key, JSON.stringify(val)); } catch(e) {}
+  try { localStorage.setItem(storageKey(key), JSON.stringify(val)); } catch(e) {}
 }
 function loadProgress(key, def) {
-  try { const v = localStorage.getItem('bc_' + key); return v ? JSON.parse(v) : def; } catch(e) { return def; }
+  try { const v = localStorage.getItem(storageKey(key)); return v ? JSON.parse(v) : def; } catch(e) { return def; }
 }
 
 // ===== STREAK TRACKING =====
@@ -192,7 +201,7 @@ async function renderMarkdown(path, targetEl) {
     const r = await fetch(path);
     if (!r.ok) throw new Error('Not found');
     const text = await r.text();
-    targetEl.innerHTML = marked.parse(text);
+    targetEl.innerHTML = markdownToHtml(text);
     // Inject copy buttons into code blocks
     targetEl.querySelectorAll('pre').forEach(pre => {
       const btn = document.createElement('button');
@@ -212,37 +221,82 @@ async function renderMarkdown(path, targetEl) {
       pre.style.position = 'relative';
       pre.appendChild(btn);
     });
+    enhanceMarkdown(targetEl);
   } catch(e) {
     targetEl.innerHTML = `<p style="color:var(--text3)">Content not available: ${path}</p>`;
   }
 }
 
 // ===== QUIZ ENGINE =====
+// Understands three layouts:
+//  1. legacy / draft:  options marked `- [x]` / `- [ ]`, `**Hint:**`, optional `**Explanation:**`
+//  2. finalized:       every option `- [ ]`, answers in a trailing `## Answer key` <details> block
+//  3. short answer:    `## Question N (Short answer)` with `**Model answer:**` and `**Rubric:**`
+const QUIZ_FIELDS = 'Hint|Explanation|Model answer|Rubric';
+
+// Quiz and flashcard text: inline markdown and maths, or full markdown when it holds a code block.
+// Call renderMath(container) once the HTML is on the page.
+function mdText(s) {
+  s = String(s ?? '');
+  return window.marked ? markdownToHtml(s, !/^\s*```/m.test(s)) : escapeHtml(s);
+}
+
+function parseAnswerKey(text) {
+  const key = {};
+  const body = text.replace(/<\/?details>|<summary>[\s\S]*?<\/summary>/g, '');
+  const entry = /^\*\*(\d+)\.\s+([\s\S]*?)(?=^\*\*\d+\.\s|(?![\s\S]))/gm;
+  let m;
+  while ((m = entry.exec(body))) {
+    const rest = m[2].trim();
+    const letter = /^([A-Z])\s+[—–-]\s+[\s\S]*?\*\*\s*([\s\S]*)$/.exec(rest);
+    if (letter) { key[m[1]] = { letter: letter[1], explanation: letter[2].trim() }; continue; }
+    const model = /^Model answer:\*\*\s*([\s\S]*?)(?:\*Rubric:\*\s*([\s\S]*))?$/.exec(rest);
+    if (model) key[m[1]] = { modelAnswer: model[1].trim(), rubric: (model[2] || '').trim() };
+  }
+  return key;
+}
+
 function parseQuiz(markdown) {
+  const [qText, ...keyParts] = markdown.split(/^## Answer key\s*$/m);
+  const key = keyParts.length ? parseAnswerKey(keyParts.join('\n')) : {};
   const questions = [];
-  const blocks = markdown.split(/^## Question \d+/m).slice(1);
-  blocks.forEach(block => {
-    const lines = block.trim().split('\n').filter(l => l.trim());
-    const questionLines = [];
+  const re = /^## Question (\d+)([^\n]*)\n/gm;
+  const heads = [...qText.matchAll(re)];
+  heads.forEach((h, idx) => {
+    const end = idx + 1 < heads.length ? heads[idx + 1].index : qText.length;
+    const block = qText.slice(h.index + h[0].length, end).replace(/\n---\s*$/, '');
+    const n = h[1];
+    const isShort = /short/i.test(h[2]);
+    const fields = {};
+    block.replace(new RegExp(`\\*\\*(${QUIZ_FIELDS}):\\*\\*[ \\t]*([\\s\\S]*?)(?=\\n[ \\t]*\\*\\*(?:${QUIZ_FIELDS}):\\*\\*|$(?![\\s\\S]))`, 'g'),
+      (_, name, val) => { fields[name] = val.trim(); return ''; });
     const options = [];
-    let hint = '';
+    const questionLines = [];
     let correctIndex = -1;
-    let inQuestion = true;
-    lines.forEach(line => {
-      const optMatch = line.match(/^- \[( |x)\] (.+)/);
-      const hintMatch = line.match(/^\*\*Hint:\*\* (.+)/);
-      if (optMatch) {
-        inQuestion = false;
-        if (optMatch[1] === 'x') correctIndex = options.length;
-        options.push(optMatch[2].trim());
-      } else if (hintMatch) {
-        hint = hintMatch[1];
-      } else if (inQuestion && line.trim()) {
+    let inCode = false;
+    block.split('\n').forEach(line => {
+      if (!options.length && (inCode || /^\s*```/.test(line))) {
+        if (/^\s*```/.test(line)) inCode = !inCode;
+        questionLines.push('\n' + line + (inCode ? '' : '\n'));
+        return;
+      }
+      const opt = line.match(/^- \[( |x)\] (.+)/);
+      if (opt) {
+        if (opt[1] === 'x') correctIndex = options.length;
+        options.push(opt[2].trim());
+      } else if (!options.length && !/^\*\*(Hint|Explanation|Model answer|Rubric):\*\*/.test(line) && line.trim()) {
         questionLines.push(line.trim());
       }
     });
-    if (questionLines.length && options.length) {
-      questions.push({ question: questionLines.join(' '), options, correctIndex, hint });
+    const k = key[n] || {};
+    if (correctIndex < 0 && k.letter) correctIndex = k.letter.charCodeAt(0) - 65;
+    const question = questionLines.reduce((t, l) => t + (t && l[0] !== '\n' && !t.endsWith('\n') ? ' ' : '') + l, '');
+    if (!question) return;
+    if (options.length && !isShort) {
+      questions.push({ type: 'mcq', question, options, correctIndex, hint: fields['Hint'] || '', explanation: fields['Explanation'] || k.explanation || '' });
+    } else if (isShort || fields['Model answer'] || k.modelAnswer) {
+      questions.push({ type: 'short', question, hint: fields['Hint'] || '',
+        modelAnswer: fields['Model answer'] || k.modelAnswer || '', rubric: fields['Rubric'] || k.rubric || '' });
     }
   });
   return questions;
@@ -263,57 +317,98 @@ function initQuiz(container, questions, moduleId) {
 
   // Randomize question order and option order (per attempt) so the answer
   // position can't be memorized; correctIndex is remapped to match.
-  questions = shuffle(questions).map(q => {
+  // Short-answer questions keep their order and come last.
+  const mcqs = shuffle(questions.filter(q => q.type !== 'short')).map(q => {
     const order = shuffle(q.options.map((_, i) => i));
     return { ...q, options: order.map(i => q.options[i]), correctIndex: order.indexOf(q.correctIndex) };
   });
+  questions = [...mcqs, ...questions.filter(q => q.type === 'short')];
 
   let current = 0, score = 0, answered = false;
-  const savedScore = loadProgress(`quiz_${moduleId}`, null);
 
   function render() {
     if (current >= questions.length) return showResult();
     const q = questions[current];
     answered = false;
+    const isShort = q.type === 'short';
     container.innerHTML = `
       <div class="quiz-progress">
         <div class="quiz-progress-bar"><div class="quiz-progress-fill" style="width:${(current/questions.length)*100}%"></div></div>
         <span class="quiz-progress-text">${current + 1} / ${questions.length}</span>
       </div>
       <div class="quiz-card">
-        <div class="quiz-question">${q.question}</div>
-        <div class="quiz-options">
-          ${q.options.map((opt, i) => `
-            <div class="quiz-option" data-idx="${i}">
-              <span class="option-letter">${String.fromCharCode(65+i)}</span>
-              <span>${opt}</span>
-            </div>`).join('')}
-        </div>
-        <div class="quiz-hint" style="display:none"><span>Hint:</span> ${q.hint}</div>
+        ${isShort ? '<div class="quiz-type">Short answer · self-graded</div>' : ''}
+        <div class="quiz-question">${mdText(q.question)}</div>
+        ${isShort ? `
+          <textarea class="quiz-short-input" id="short-input" rows="4" placeholder="Write your answer in your own words, then reveal the model answer to compare…"></textarea>
+          <button class="btn btn-secondary" id="reveal-btn" style="margin-top:12px">Show model answer</button>
+          <div class="quiz-model" id="short-model" style="display:none">
+            <div class="quiz-model-title">Model answer</div>
+            <div>${mdText(q.modelAnswer)}</div>
+            ${q.rubric ? `<div class="quiz-model-title" style="margin-top:12px">Rubric</div><div>${mdText(q.rubric)}</div>` : ''}
+            <div class="quiz-selfgrade">
+              <span>How did you do?</span>
+              <button class="btn btn-secondary" data-grade="0">Missed it</button>
+              <button class="btn btn-secondary" data-grade="0.5">Partly</button>
+              <button class="btn btn-secondary" data-grade="1">Got it</button>
+            </div>
+          </div>` : `
+          <div class="quiz-options">
+            ${q.options.map((opt, i) => `
+              <div class="quiz-option" data-idx="${i}">
+                <span class="option-letter">${String.fromCharCode(65+i)}</span>
+                <span>${mdText(opt)}</span>
+              </div>`).join('')}
+          </div>`}
+        ${q.hint ? `<div class="quiz-hint" style="display:none"><span>Hint:</span> ${mdText(q.hint)}</div>` : ''}
+        <div class="quiz-explain" id="quiz-explain" style="display:none"></div>
       </div>
       <div class="quiz-nav">
         <span class="quiz-score">Score: ${score}/${current}</span>
         <div style="display:flex;gap:8px">
-          <button class="btn btn-secondary" id="hint-btn" style="font-size:0.85rem;padding:8px 16px">Show Hint</button>
-          <button class="btn btn-primary" id="next-btn" disabled>Next →</button>
+          ${q.hint ? '<button class="btn btn-secondary" id="hint-btn" style="font-size:0.85rem;padding:8px 16px">Show Hint</button>' : ''}
+          <button class="btn btn-primary" id="next-btn" disabled>${current === questions.length - 1 ? 'Finish' : 'Next →'}</button>
         </div>
       </div>`;
 
-    $$('.quiz-option', container).forEach(opt => {
-      opt.addEventListener('click', () => {
+    renderMath(container);
+    if (isShort) {
+      $('#reveal-btn', container).addEventListener('click', e => {
+        $('#short-model', container).style.display = 'block';
+        e.target.style.display = 'none';
+      });
+      $$('.quiz-selfgrade button', container).forEach(b => b.addEventListener('click', () => {
         if (answered) return;
         answered = true;
-        const idx = parseInt(opt.dataset.idx);
-        $$('.quiz-option', container).forEach((o, i) => {
-          if (i === q.correctIndex) o.classList.add('correct');
-          else if (i === idx) o.classList.add('wrong');
-        });
-        if (idx === q.correctIndex) score++;
+        score += parseFloat(b.dataset.grade);
+        $$('.quiz-selfgrade button', container).forEach(x => x.classList.toggle('picked', x === b));
         $('#next-btn', container).disabled = false;
         saveProgress(`quiz_${moduleId}`, { score, total: questions.length });
+      }));
+    } else {
+      $$('.quiz-option', container).forEach(opt => {
+        opt.addEventListener('click', () => {
+          if (answered) return;
+          answered = true;
+          const idx = parseInt(opt.dataset.idx);
+          $$('.quiz-option', container).forEach((o, i) => {
+            if (i === q.correctIndex) o.classList.add('correct');
+            else if (i === idx) o.classList.add('wrong');
+          });
+          if (idx === q.correctIndex) score++;
+          if (q.explanation) {
+            const ex = $('#quiz-explain', container);
+            ex.innerHTML = `<strong>${idx === q.correctIndex ? 'Correct.' : 'Not quite.'}</strong> ${mdText(q.explanation)}`;
+            ex.style.display = 'block';
+            renderMath(ex);
+          }
+          $('#next-btn', container).disabled = false;
+          saveProgress(`quiz_${moduleId}`, { score, total: questions.length });
+        });
       });
-    });
-    $('#hint-btn', container).addEventListener('click', () => {
+    }
+    const hb = $('#hint-btn', container);
+    if (hb) hb.addEventListener('click', () => {
       const h = $('.quiz-hint', container);
       h.style.display = h.style.display === 'none' ? 'block' : 'none';
     });
@@ -323,10 +418,11 @@ function initQuiz(container, questions, moduleId) {
   function showResult() {
     const pct = Math.round((score / questions.length) * 100);
     const msg = pct >= 80 ? '🎉 Excellent work!' : pct >= 60 ? '👍 Good effort!' : '📚 Keep studying!';
+    const shown = Number.isInteger(score) ? score : score.toFixed(1);
     container.innerHTML = `
       <div class="quiz-result">
         <div class="result-score">${pct}%</div>
-        <div class="result-label">${score} / ${questions.length} correct — ${msg}</div>
+        <div class="result-label">${shown} / ${questions.length} correct — ${msg}</div>
         <div class="result-bar-wrap"><div class="result-bar" style="width:0%" id="rbar"></div></div>
         <div style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap">
           <button class="btn btn-primary" onclick="location.reload()">Retake Quiz</button>
@@ -375,12 +471,12 @@ function initFlashcards(container, cards, moduleId) {
         <div class="fc-card" id="fc-card">
           <div class="fc-face fc-front">
             <div class="fc-label">Question</div>
-            <div class="fc-text">${card.q}</div>
+            <div class="fc-text">${mdText(card.q)}</div>
             <div class="fc-hint">Click to reveal answer</div>
           </div>
           <div class="fc-face fc-back">
             <div class="fc-label">Answer</div>
-            <div class="fc-text">${card.a}</div>
+            <div class="fc-text">${mdText(card.a)}</div>
           </div>
         </div>
       </div>
@@ -393,6 +489,7 @@ function initFlashcards(container, cards, moduleId) {
         <button class="btn btn-secondary" id="mastered-btn" style="font-size:0.8rem;padding:8px 16px;color:var(--green)">✓ Mark Mastered</button>
       </div>`;
 
+    renderMath(container);
     $('#fc-scene', container).addEventListener('click', () => {
       flipped = !flipped;
       $('#fc-card', container).classList.toggle('flipped', flipped);
@@ -475,12 +572,12 @@ function initSM2Flashcards(container, cards, moduleId) {
         <div class="fc-card" id="fc-card">
           <div class="fc-face fc-front">
             <div class="fc-label">${st.reps > 0 ? `Interval: ${st.interval}d` : 'New card'}</div>
-            <div class="fc-text">${card.q}</div>
+            <div class="fc-text">${mdText(card.q)}</div>
             <div class="fc-hint">Click to reveal answer</div>
           </div>
           <div class="fc-face fc-back">
             <div class="fc-label">Answer</div>
-            <div class="fc-text">${card.a}</div>
+            <div class="fc-text">${mdText(card.a)}</div>
           </div>
         </div>
       </div>
@@ -497,6 +594,7 @@ function initSM2Flashcards(container, cards, moduleId) {
         <button class="btn btn-secondary" id="next-btn" ${pos >= deck.length - 1 ? 'disabled' : ''}>Next →</button>
       </div>`;
 
+    renderMath(container);
     $('#fc-scene', container).addEventListener('click', () => {
       flipped = !flipped;
       $('#fc-card', container).classList.toggle('flipped', flipped);
@@ -601,7 +699,7 @@ function renderMindMap(svgEl, data) {
     .attr('fill', d => d.depth === 0 ? 'var(--text)' : d.depth === 1 ? 'var(--accent)' : 'var(--text2)')
     .attr('font-size', d => d.depth === 0 ? 14 : d.depth === 1 ? 12 : 11)
     .attr('font-weight', d => d.depth <= 1 ? 700 : 400)
-    .text(d => d.data.name.length > 30 ? d.data.name.slice(0, 28) + '…' : d.data.name);
+    .text(d => { const n = String(d.data.name ?? d.data.label ?? ''); return n.length > 30 ? n.slice(0, 28) + '…' : n; });
 }
 
 // ===== INFOGRAPHIC ZOOM =====
@@ -702,7 +800,8 @@ function checkPrerequisites(moduleId) {
     const banner = document.getElementById('prereq-banner');
     if (banner) {
       banner.style.display = 'flex';
-      banner.innerHTML = `⚠️ Recommended: complete the <a href="module.html?id=${moduleId - 1}">Module ${moduleId - 1}</a> quiz before starting this module.`;
+      const cs = CURRENT_COURSE && CURRENT_COURSE !== 'blockchain-academy' ? `course=${encodeURIComponent(CURRENT_COURSE)}&` : '';
+      banner.innerHTML = `⚠️ Recommended: complete the <a href="module.html?${cs}id=${moduleId - 1}">Module ${moduleId - 1}</a> quiz before starting this module.`;
     }
   }
 }
