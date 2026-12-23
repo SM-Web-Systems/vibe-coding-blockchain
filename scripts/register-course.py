@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
 """Add or update a course in courses.json from courses/<slug>/course.json.
 
-Typical flow (see docs/multi-course.md):
-    ocwforge export-lms --repo ../mit-15s12-blockchain-and-money --lms . --slug mit-15s12
-    python3 scripts/register-course.py mit-15s12 [--unlisted]
+`ocwforge export-lms` (0.8.1 or later) already does this. Use this script to hide a course
+from the picker or change its icon (see docs/multi-course.md):
+    python3 scripts/register-course.py mit-15s12 [--unlisted] [--icon 🪙]
 
 The registry entry only carries what the course picker needs; the modules are
 read from course.json when the course is opened.

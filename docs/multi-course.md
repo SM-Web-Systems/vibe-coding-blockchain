@@ -8,14 +8,18 @@ data: a folder `courses/<slug>/` plus an entry in `courses.json`.
 ## Adding a course (MIT OCW course repos)
 
 ```bash
-# in ocw-course-builder
-ocwforge export-lms --repo ../mit-15s12-blockchain-and-money --lms ../vibe-coding-blockchain --slug mit-15s12
-# in this repo
-python3 scripts/register-course.py mit-15s12 --icon 🪙   # adds/updates the entry in courses.json
+# in ocw-course-builder (0.8.1 or later)
+ocwforge export-lms ../mit-15s12-blockchain-and-money --lms ../vibe-coding-blockchain --slug mit-15s12
 ```
 
-`export-lms` writes `courses/<slug>/course.json` and `courses/<slug>/module-XX/content/*`.
-`register-course.py` adds the picker entry (`--unlisted` keeps it reachable only by URL).
+This writes `courses/<slug>/course.json` and `courses/<slug>/module-XX/content/*`, and adds or updates
+the course in `courses.json`. Modules without a lesson are left out until they are written.
+To hide a course from the picker or change its icon, run this in the LMS repo:
+
+```bash
+python3 scripts/register-course.py mit-15s12 --unlisted --icon 🪙
+```
+
 With more than one listed course, `index.html` shows a course picker; `index.html?course=<slug>`
 opens one course and `module.html?course=<slug>&id=N` one module. Without `?course=` the
 links behave exactly as before (original course).
