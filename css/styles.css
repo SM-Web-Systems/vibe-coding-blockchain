@@ -348,13 +348,14 @@ nav {
   margin-bottom: 20px; cursor: pointer;
 }
 .fc-card {
+  display: grid;  /* both faces share one cell, so the card grows with a long answer or program */
   width: 100%; min-height: 220px;
   position: relative; transform-style: preserve-3d;
   transition: transform 0.6s cubic-bezier(0.4, 0, 0.2, 1);
 }
 .fc-card.flipped { transform: rotateY(180deg); }
 .fc-face {
-  position: absolute; width: 100%; min-height: 220px;
+  position: relative; grid-area: 1 / 1; min-width: 0; min-height: 220px;
   backface-visibility: hidden;
   background: var(--bg2); border: 1px solid var(--border);
   border-radius: var(--radius); padding: 36px;
@@ -683,6 +684,15 @@ footer strong { color: var(--text2); }
 .quiz-selfgrade span { color: var(--text2); margin-right: 4px; }
 .quiz-selfgrade .btn { font-size: 0.85rem; padding: 6px 14px; }
 .quiz-selfgrade .btn.picked { border-color: var(--accent); background: rgba(99,102,241,0.2); }
+
+/* Code and pictures in quizzes and flashcards */
+.quiz-question p + p, .quiz-question pre + p { margin-top: 12px; }
+.quiz-card pre, .fc-text pre { background: var(--bg3); border: 1px solid var(--border); border-radius: 8px; padding: 14px 16px; margin: 12px 0; overflow-x: auto; text-align: left; font-weight: 400; font-size: 0.9rem; line-height: 1.55; }
+.quiz-model pre, .quiz-explain pre { background: var(--bg2); }
+.quiz-card code, .fc-text code { font-family: monospace; color: var(--cyan); }
+.quiz-card pre code, .fc-text pre code { color: var(--text); }
+.fc-text { max-width: 100%; }
+.prose img, .quiz-card img, .fc-text img, .slide-body img { max-width: 100%; height: auto; }
 
 /* Slide outline previewer */
 .slide-frame { max-width: 760px; margin: 0 auto 16px; aspect-ratio: 16 / 9; background: linear-gradient(135deg, var(--bg3), var(--bg4)); border: 1px solid var(--border); border-radius: 12px; padding: 32px 40px; position: relative; text-align: left; display: flex; }

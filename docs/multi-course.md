@@ -27,10 +27,11 @@ links behave exactly as before (original course).
 | `lesson.md` | Lesson tab. `<!-- lms:youtube ID -->` + thumbnail link → click-to-load player (youtube-nocookie); `[mm:ss](…watch?v=ID&t=NNs)` links seek that player. Supports tables, Mermaid code fences, LaTeX (`$…$`, `$$…$$`, pandoc rules so `$41 … $66` stays text) and `> [!NOTE]` / `[!TIP]` / `[!WARNING]` callouts |
 | `study-guide.md` | Study guide tab (same markdown features) |
 | `quiz.md` | Quiz tab. Accepts the legacy format (`- [x]` options) **and** the finalized format (all options `- [ ]`, answers in a `## Answer key` `<details>` block). Short-answer questions (`## Question N (Short answer)`) are self-graded against the model answer and rubric; MCQ explanations show after answering |
+| `project.md` | optional: a **Project** tab appears in modules that have it |
 | `flashcards.md`, `mind-map.json` | unchanged formats (`label` is accepted when `name` is missing) |
 | `lecture-notes.md` | shown under the **MIT Lectures** tab, below the players listed in `course.json` (`lectures[]`) |
 | `slides-outline.md` | in-browser slide preview on the Slides tab (speaker notes included) |
-| `slides.pptx`, `explainer-video.mp4`, `audio-overview.mp3`, `infographic.png` | media; missing files show "not available yet" |
+| `slides.pptx`, `explainer-video.mp4`, `audio-overview.mp3`, `infographic.png` | media; tabs whose files are missing are hidden |
 
 If `course.json.media_base_url` is set, media is loaded from `<media_base_url>/<module-XX>/<file>`
 (e.g. a Cloudflare R2 bucket) instead of the repo.
@@ -45,8 +46,20 @@ column before the backend is switched on.
 
 ## Licence notice
 
-Courses whose `course.json` has a `license` show an attribution + licence notice in the footer
-of the course and module pages (MIT OCW content is CC BY-NC-SA 4.0: non-commercial only).
+The footer follows `content_license.mode` in `course.json`:
+
+| Mode | Footer |
+|---|---|
+| `owned` | the course's own copyright line (`content_license.notice`, else "© 2026 <owner>. All rights reserved."); MIT is mentioned nowhere on the course's pages |
+| `cc-adapt` (default) | based on MIT OpenCourseWare, CC BY-NC-SA 4.0, non-commercial |
+| `link-only` | original text that links to MIT material |
+| `mit-adapt` | based on MIT-licensed material |
+
+A `?course=` that doesn't exist shows "Course not found". A course that was exported but not yet
+registered opens by URL and is missing from the picker only.
+
+Quiz and flashcard text may hold code blocks, inline code, pictures and LaTeX. Links such as
+`[quiz](quiz.md)` in a lesson open the matching tab.
 
 ## Caching
 

@@ -214,7 +214,7 @@
         <p>${escapeHtml(c.subtitle || c.description || '')}</p>
         ${total ? `<div class="course-progress"><div class="course-progress-fill" style="width:${pct}%"></div></div>
         <div class="course-progress-text">${done} of ${total} module quizzes completed</div>` : ''}
-        ${c.license ? `<div class="module-assets"><span class="asset-tag has">${escapeHtml(c.license)}</span><span class="asset-tag has">Non-commercial</span></div>` : ''}`;
+        ${c.license ? `<div class="module-assets"><span class="asset-tag has">${escapeHtml(c.license)}</span></div>` : ''}`;
       grid.appendChild(a);
     });
     return;
@@ -224,8 +224,12 @@
   let course;
   try { ({ course } = await loadCourse(params.get('course'))); }
   catch (e) {
+    document.title = 'Course not found';
+    document.getElementById('hero-badge').style.display = 'none';
     document.getElementById('hero-title').textContent = 'Course not found';
-    document.getElementById('hero-text').innerHTML = '<a href="index.html" style="color:var(--accent)">Back to all courses</a>';
+    document.getElementById('hero-text').innerHTML = `There is no course called “${escapeHtml(params.get('course'))}” here. Check the link, or <a href="index.html" style="color:var(--accent)">see all courses</a>.`;
+    document.getElementById('nav-modules').parentElement.querySelectorAll('a').forEach(a => a.style.display = 'none');
+    document.querySelector('.hero .btn-secondary').style.display = 'none';
     document.getElementById('hero-stats').style.display = 'none';
     ['modules', 'assets', 'about'].forEach(id => document.getElementById(id).style.display = 'none');
     document.querySelector('.hero .btn-primary').style.display = 'none';
@@ -237,10 +241,11 @@
   if (!course.legacy) {
     document.title = `${course.title} — Blockchain Academy`;
     const o = course.ocw || {};
+    const owned = isOwned(course);
     const mins = MODULES.reduce((t, m) => t + (parseInt(m.duration) || 0), 0);
-    document.getElementById('hero-badge').textContent = `✦ MIT OpenCourseWare ${o.number || ''}${o.term ? ' · ' + o.term : ''}`;
+    document.getElementById('hero-badge').textContent = owned ? `✦ ${course.label || course.content_license.owner || ''}` : `✦ MIT OpenCourseWare ${o.number || ''}${o.term ? ' · ' + o.term : ''}`;
     document.getElementById('hero-title').textContent = course.title;
-    document.getElementById('hero-text').textContent = `${(o.instructors || []).length ? 'Original lectures by ' + o.instructors.join(', ') + '. ' : ''}Guided lessons, quizzes, flashcards, mind maps and study notes built on the MIT lectures and materials.`;
+    document.getElementById('hero-text').textContent = owned ? (course.subtitle || 'Lessons, quizzes, flashcards and study guides.') : `${(o.instructors || []).length ? 'Original lectures by ' + o.instructors.join(', ') + '. ' : ''}Guided lessons, quizzes, flashcards, mind maps and study notes built on the MIT lectures and materials.`;
     document.getElementById('stat-modules').textContent = MODULES.length;
     document.getElementById('stat-hours').textContent = '~' + Math.max(1, Math.round(mins / 60));
     document.getElementById('stat-cards').textContent = '15–20';
@@ -250,8 +255,16 @@
     const counts = [`${MODULES.length} lessons with MIT videos`, `${MODULES.length} podcast-style MP3s`, `${MODULES.length} explainer videos`, `${MODULES.length} infographics`,
       `${MODULES.length} slide decks`, `${MODULES.length} study guides`, '10 questions/module', '15–20 cards/module', `${MODULES.length} interactive maps`];
     document.querySelectorAll('.asset-card .count').forEach((el, i) => { if (counts[i]) el.textContent = counts[i]; });
-    document.getElementById('footer-credit').innerHTML = `<strong>${escapeHtml(course.title)}</strong> — open learning materials`;
+    document.getElementById('footer-credit').innerHTML = `<strong>${escapeHtml(course.title)}</strong>${owned ? '' : ' — open learning materials'}`;
     document.getElementById('license-notice').innerHTML = licenseNoticeHtml(course);
+    if (owned) {
+      // These describe the MIT asset pack; an owned course has its own mix of files per module.
+      ['stat-cards', 'stat-assets'].forEach(id => document.getElementById(id).parentElement.style.display = 'none');
+      ['assets', 'about'].forEach(id => {
+        document.getElementById(id).style.display = 'none';
+        document.querySelector(`.nav-links a[href="#${id}"]`).style.display = 'none';
+      });
+    }
     document.querySelector('.hero .btn-secondary').insertAdjacentHTML('afterend', ' <a href="index.html" class="btn btn-secondary">All courses</a>');
   }
   document.getElementById('start-btn').href = moduleUrl(course, first.id);
@@ -284,13 +297,18 @@
         <h3>${escapeHtml(m.title)}</h3>
         <p>${escapeHtml(m.description)}</p>
         <div class="module-assets">
+          ${!course.legacy && isOwned(course) ? `
+          <span class="asset-tag has">📖 Lesson</span>
+          <span class="asset-tag has">📚 Study Guide</span>
+          <span class="asset-tag has">✅ Quiz</span>
+          <span class="asset-tag has">🃏 Cards</span>` : `
           ${hasLectures ? '<span class="asset-tag has">🎓 MIT Lectures</span>' : ''}
           <span class="asset-tag has">🎙️ Audio</span>
           <span class="asset-tag has">🎬 Video</span>
           <span class="asset-tag has">🖼️ Visual</span>
           <span class="asset-tag has">✅ Quiz</span>
           <span class="asset-tag has">🃏 Cards</span>
-          <span class="asset-tag has">🗺️ Map</span>
+          <span class="asset-tag has">🗺️ Map</span>`}
         </div>
       </a>`;
   });

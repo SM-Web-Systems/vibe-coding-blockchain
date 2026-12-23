@@ -36,7 +36,7 @@ def main() -> int:
     entry = {
         "slug": args.slug,
         "title": course["title"],
-        "subtitle": modules[0]["subtitle"] if len(modules) == 1 else f"{len(modules)} modules",
+        "subtitle": course.get("subtitle") or (modules[0]["subtitle"] if len(modules) == 1 else f"{len(modules)} modules"),
         "icon": args.icon or "📘",
         "number": course.get("ocw", {}).get("number", ""),
         "module_count": len(modules),

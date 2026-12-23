@@ -27,28 +27,36 @@ async function loadRegistry() {
   }
 }
 
-// Resolve ?course=<slug> and load it. Unknown slugs fall back to the default course.
+// Resolve ?course=<slug> and load it. Without a slug the default course opens. A slug that is
+// not in courses.json still opens if its course.json exists; otherwise this throws.
 async function loadCourse(slugParam) {
   const registry = await loadRegistry();
   const slug = slugParam || registry.default || LEGACY_SLUG;
   const entry = (registry.courses || []).find(c => c.slug === slug);
   let course;
-  if (!entry || entry.legacy || slug === LEGACY_SLUG) {
+  if ((entry && entry.legacy) || slug === LEGACY_SLUG) {
     course = {
       slug: LEGACY_SLUG, legacy: true, title: (entry && entry.title) || 'Blockchain Academy',
       subtitle: (entry && entry.subtitle) || '', modules: MODULES, license: null, media_base_url: null
     };
   } else {
-    const r = await fetch(entry.path || `courses/${slug}/course.json`, { cache: 'no-cache' });
+    if (!/^[A-Za-z0-9][A-Za-z0-9_-]*$/.test(slug)) throw new Error('Invalid course name');
+    const r = await fetch((entry && entry.path) || `courses/${slug}/course.json`, { cache: 'no-cache' });
     if (!r.ok) throw new Error(`Course "${slug}" not found`);
     course = await r.json();
     course.slug = slug;
     course.legacy = false;
-    course.icon = entry.icon || '📘';
+    course.icon = (entry && entry.icon) || '📘';
   }
   setCurrentCourse(course.slug);
   return { course, registry };
 }
+
+// "owned" = SM Web Systems' own course: no MIT material, so never mention MIT or a CC licence.
+function licenseMode(course) {
+  return (course.content_license && course.content_license.mode) || 'cc-adapt';
+}
+function isOwned(course) { return licenseMode(course) === 'owned'; }
 
 function moduleUrl(course, id) {
   return `module.html?${course.legacy ? '' : `course=${encodeURIComponent(course.slug)}&`}id=${id}`;
@@ -90,7 +98,7 @@ const YT_ID = /^[A-Za-z0-9_-]{6,20}$/;
 
 function ytFacadeHtml(id, title) {
   if (!YT_ID.test(id)) return '';
-  const t = escapeHtml(title || 'MIT lecture video');
+  const t = escapeHtml(title || 'Lecture video');
   return `<div class="yt-embed" data-yt="${id}">` +
     `<button type="button" class="yt-facade" aria-label="Play: ${t}" style="background-image:url('https://i.ytimg.com/vi/${id}/hqdefault.jpg')">` +
     `<span class="yt-play">▶</span></button>` +
@@ -105,7 +113,7 @@ function ytActivate(wrap, startSeconds) {
     const start = startSeconds ? `&start=${Math.floor(startSeconds)}` : '';
     iframe = document.createElement('iframe');
     iframe.src = `https://www.youtube-nocookie.com/embed/${id}?autoplay=1&rel=0&enablejsapi=1${start}`;
-    iframe.title = 'MIT OpenCourseWare lecture video';
+    iframe.title = 'Lecture video';
     iframe.allow = 'accelerometer; autoplay; encrypted-media; picture-in-picture; fullscreen';
     iframe.allowFullscreen = true;
     iframe.referrerPolicy = 'strict-origin-when-cross-origin';
@@ -153,11 +161,11 @@ function extractMath(text, store) {
   }).join('');
 }
 
-function markdownToHtml(text) {
+function markdownToHtml(text, inline = false) {
   const math = [];
   text = text.replace(YT_MARKER, (_, id) => `\n\n${ytFacadeHtml(id)}\n\n`);
   text = extractMath(text, math);
-  let html = marked.parse(text);
+  let html = inline ? marked.parseInline(text) : marked.parse(text);
   html = html.replace(/@@MATH(\d+)@@/g, (_, n) => {
     const m = math[+n];
     const src = escapeHtml(m.display ? `$$${m.tex}$$` : `$${m.tex}$`);
@@ -167,6 +175,18 @@ function markdownToHtml(text) {
 }
 
 const CALLOUT_TITLES = { NOTE: 'Note', TIP: 'Tip', IMPORTANT: 'Important', WARNING: 'Warning', CAUTION: 'Caution' };
+
+function renderMath(el) {
+  const maths = [...el.querySelectorAll('.lms-math')];
+  if (!maths.length) return;
+  Promise.all([loadCss(KATEX + 'katex.min.css'), loadScript(KATEX + 'katex.min.js')]).then(() => {
+    maths.forEach(span => {
+      try {
+        katex.render(span.dataset.tex, span, { displayMode: span.classList.contains('display'), throwOnError: false });
+      } catch (_) { /* leave the TeX source visible */ }
+    });
+  }).catch(() => {});
+}
 
 function enhanceMarkdown(el) {
   // GitHub alerts: > [!NOTE] …
@@ -196,17 +216,7 @@ function enhanceMarkdown(el) {
       return mermaid.run({ nodes: diagrams });
     }).catch(() => diagrams.forEach(d => d.classList.add('mermaid-failed')));
   }
-  // Maths
-  const maths = [...el.querySelectorAll('.lms-math')];
-  if (maths.length) {
-    Promise.all([loadCss(KATEX + 'katex.min.css'), loadScript(KATEX + 'katex.min.js')]).then(() => {
-      maths.forEach(span => {
-        try {
-          katex.render(span.dataset.tex, span, { displayMode: span.classList.contains('display'), throwOnError: false });
-        } catch (_) { /* leave the TeX source visible */ }
-      });
-    }).catch(() => {});
-  }
+  renderMath(el);
   // External links open in a new tab
   el.querySelectorAll('a[href^="http"]').forEach(a => {
     if (!a.closest('.yt-embed')) { a.target = '_blank'; a.rel = 'noopener'; }
@@ -290,14 +300,25 @@ function initSlidePreview(container, deck) {
   render();
 }
 
-// ----- licence notice for OCW-derived courses -----
+// ----- licence notice -----
 function licenseNoticeHtml(course) {
+  const mode = licenseMode(course);
+  if (mode === 'owned') {
+    const cl = course.content_license;
+    const notice = cl.notice || `© 2026 ${cl.owner || 'SM Web Systems'}. All rights reserved.`;
+    return `<p class="license-notice">${escapeHtml(notice)}</p>`;
+  }
   if (!course.license) return '';
   const o = course.ocw || {};
   const who = (o.instructors || []).length ? `, ${escapeHtml(o.instructors.join(', '))}` : '';
   const link = o.url ? `<a href="${escapeHtml(o.url)}" target="_blank" rel="noopener">MIT OpenCourseWare ${escapeHtml(o.number || '')} ${escapeHtml(course.title)}</a>` : `MIT OpenCourseWare ${escapeHtml(o.number || '')} ${escapeHtml(course.title)}`;
   const lic = course.license_url ? `<a href="${escapeHtml(course.license_url)}" target="_blank" rel="noopener">${escapeHtml(course.license)}</a>` : escapeHtml(course.license);
-  return `<p class="license-notice">Based on ${link}${o.term ? `, ${escapeHtml(o.term)}` : ''}${who}. ` +
-    `Licensed under ${lic}: attribution required, <strong>non-commercial use only</strong>, adaptations shared under the same licence. ` +
-    `Not endorsed by MIT. Additional material (summaries, quizzes, scripts, “Modern Update” boxes) was produced for this course.</p>`;
+  const source = `${link}${o.term ? `, ${escapeHtml(o.term)}` : ''}${who}`;
+  const terms = {
+    // our own writing that only links to MIT: the MIT material keeps its own terms
+    'link-only': `Original material that links to ${source}; the linked MIT material keeps its own terms. This course's text is licensed under ${lic}.`,
+    'mit-adapt': `Based on ${source}. Licensed under the ${lic}.`
+  }[mode] || `Based on ${source}. Licensed under ${lic}: attribution required, <strong>non-commercial use only</strong>, ` +
+    `adaptations shared under the same licence. Additional material (summaries, quizzes, scripts, “Modern Update” boxes) was produced for this course.`;
+  return `<p class="license-notice">${terms} ${escapeHtml(course.disclaimer || 'Not affiliated with or endorsed by MIT.')}</p>`;
 }

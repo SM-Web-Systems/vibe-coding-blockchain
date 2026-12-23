@@ -234,8 +234,11 @@ async function renderMarkdown(path, targetEl) {
 //  3. short answer:    `## Question N (Short answer)` with `**Model answer:**` and `**Rubric:**`
 const QUIZ_FIELDS = 'Hint|Explanation|Model answer|Rubric';
 
-function mdInline(s) {
-  return window.marked && marked.parseInline ? marked.parseInline(String(s)) : escapeHtml(s);
+// Quiz and flashcard text: inline markdown and maths, or full markdown when it holds a code block.
+// Call renderMath(container) once the HTML is on the page.
+function mdText(s) {
+  s = String(s ?? '');
+  return window.marked ? markdownToHtml(s, !/^\s*```/m.test(s)) : escapeHtml(s);
 }
 
 function parseAnswerKey(text) {
@@ -270,7 +273,13 @@ function parseQuiz(markdown) {
     const options = [];
     const questionLines = [];
     let correctIndex = -1;
+    let inCode = false;
     block.split('\n').forEach(line => {
+      if (!options.length && (inCode || /^\s*```/.test(line))) {
+        if (/^\s*```/.test(line)) inCode = !inCode;
+        questionLines.push('\n' + line + (inCode ? '' : '\n'));
+        return;
+      }
       const opt = line.match(/^- \[( |x)\] (.+)/);
       if (opt) {
         if (opt[1] === 'x') correctIndex = options.length;
@@ -281,7 +290,7 @@ function parseQuiz(markdown) {
     });
     const k = key[n] || {};
     if (correctIndex < 0 && k.letter) correctIndex = k.letter.charCodeAt(0) - 65;
-    const question = questionLines.join(' ');
+    const question = questionLines.reduce((t, l) => t + (t && l[0] !== '\n' && !t.endsWith('\n') ? ' ' : '') + l, '');
     if (!question) return;
     if (options.length && !isShort) {
       questions.push({ type: 'mcq', question, options, correctIndex, hint: fields['Hint'] || '', explanation: fields['Explanation'] || k.explanation || '' });
@@ -329,14 +338,14 @@ function initQuiz(container, questions, moduleId) {
       </div>
       <div class="quiz-card">
         ${isShort ? '<div class="quiz-type">Short answer · self-graded</div>' : ''}
-        <div class="quiz-question">${mdInline(q.question)}</div>
+        <div class="quiz-question">${mdText(q.question)}</div>
         ${isShort ? `
           <textarea class="quiz-short-input" id="short-input" rows="4" placeholder="Write your answer in your own words, then reveal the model answer to compare…"></textarea>
           <button class="btn btn-secondary" id="reveal-btn" style="margin-top:12px">Show model answer</button>
           <div class="quiz-model" id="short-model" style="display:none">
             <div class="quiz-model-title">Model answer</div>
-            <div>${mdInline(q.modelAnswer)}</div>
-            ${q.rubric ? `<div class="quiz-model-title" style="margin-top:12px">Rubric</div><div>${mdInline(q.rubric)}</div>` : ''}
+            <div>${mdText(q.modelAnswer)}</div>
+            ${q.rubric ? `<div class="quiz-model-title" style="margin-top:12px">Rubric</div><div>${mdText(q.rubric)}</div>` : ''}
             <div class="quiz-selfgrade">
               <span>How did you do?</span>
               <button class="btn btn-secondary" data-grade="0">Missed it</button>
@@ -348,10 +357,10 @@ function initQuiz(container, questions, moduleId) {
             ${q.options.map((opt, i) => `
               <div class="quiz-option" data-idx="${i}">
                 <span class="option-letter">${String.fromCharCode(65+i)}</span>
-                <span>${mdInline(opt)}</span>
+                <span>${mdText(opt)}</span>
               </div>`).join('')}
           </div>`}
-        ${q.hint ? `<div class="quiz-hint" style="display:none"><span>Hint:</span> ${mdInline(q.hint)}</div>` : ''}
+        ${q.hint ? `<div class="quiz-hint" style="display:none"><span>Hint:</span> ${mdText(q.hint)}</div>` : ''}
         <div class="quiz-explain" id="quiz-explain" style="display:none"></div>
       </div>
       <div class="quiz-nav">
@@ -362,6 +371,7 @@ function initQuiz(container, questions, moduleId) {
         </div>
       </div>`;
 
+    renderMath(container);
     if (isShort) {
       $('#reveal-btn', container).addEventListener('click', e => {
         $('#short-model', container).style.display = 'block';
@@ -388,8 +398,9 @@ function initQuiz(container, questions, moduleId) {
           if (idx === q.correctIndex) score++;
           if (q.explanation) {
             const ex = $('#quiz-explain', container);
-            ex.innerHTML = `<strong>${idx === q.correctIndex ? 'Correct.' : 'Not quite.'}</strong> ${mdInline(q.explanation)}`;
+            ex.innerHTML = `<strong>${idx === q.correctIndex ? 'Correct.' : 'Not quite.'}</strong> ${mdText(q.explanation)}`;
             ex.style.display = 'block';
+            renderMath(ex);
           }
           $('#next-btn', container).disabled = false;
           saveProgress(`quiz_${moduleId}`, { score, total: questions.length });
@@ -460,12 +471,12 @@ function initFlashcards(container, cards, moduleId) {
         <div class="fc-card" id="fc-card">
           <div class="fc-face fc-front">
             <div class="fc-label">Question</div>
-            <div class="fc-text">${card.q}</div>
+            <div class="fc-text">${mdText(card.q)}</div>
             <div class="fc-hint">Click to reveal answer</div>
           </div>
           <div class="fc-face fc-back">
             <div class="fc-label">Answer</div>
-            <div class="fc-text">${card.a}</div>
+            <div class="fc-text">${mdText(card.a)}</div>
           </div>
         </div>
       </div>
@@ -478,6 +489,7 @@ function initFlashcards(container, cards, moduleId) {
         <button class="btn btn-secondary" id="mastered-btn" style="font-size:0.8rem;padding:8px 16px;color:var(--green)">✓ Mark Mastered</button>
       </div>`;
 
+    renderMath(container);
     $('#fc-scene', container).addEventListener('click', () => {
       flipped = !flipped;
       $('#fc-card', container).classList.toggle('flipped', flipped);
@@ -560,12 +572,12 @@ function initSM2Flashcards(container, cards, moduleId) {
         <div class="fc-card" id="fc-card">
           <div class="fc-face fc-front">
             <div class="fc-label">${st.reps > 0 ? `Interval: ${st.interval}d` : 'New card'}</div>
-            <div class="fc-text">${card.q}</div>
+            <div class="fc-text">${mdText(card.q)}</div>
             <div class="fc-hint">Click to reveal answer</div>
           </div>
           <div class="fc-face fc-back">
             <div class="fc-label">Answer</div>
-            <div class="fc-text">${card.a}</div>
+            <div class="fc-text">${mdText(card.a)}</div>
           </div>
         </div>
       </div>
@@ -582,6 +594,7 @@ function initSM2Flashcards(container, cards, moduleId) {
         <button class="btn btn-secondary" id="next-btn" ${pos >= deck.length - 1 ? 'disabled' : ''}>Next →</button>
       </div>`;
 
+    renderMath(container);
     $('#fc-scene', container).addEventListener('click', () => {
       flipped = !flipped;
       $('#fc-card', container).classList.toggle('flipped', flipped);
